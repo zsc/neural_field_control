@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第11章 多智能体轨迹预测与群体动力学</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章 引言：从轨迹到神经空间场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章 数学基础：连续空间上的概率与场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章 经典势场与占据栅格方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章 神经隐式场与空间表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章 神经 Cost Map 与值函数场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章 自动驾驶场景中的场表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章 IRL 与从示范中学习 Cost Map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章 Affordance Learning 与 CAL 框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章 BEV Occupancy、Flow 与 World Model</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章 社交势场与多主体驾驶</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章 多智能体轨迹预测与群体动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章 Manipulation 中的 Dense Affordance 与 Q‑map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章 强化学习中的 Q-map 与 All-Goals Q</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章 神经场与平均场强化学习理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章 工程化：从数据到神经空间场系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章 前沿方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="11">第11章 多智能体轨迹预测与群体动力学</h1>
+<h2 id="111">11.1 引言：从微观博弈到宏观场论</h2>
+<p>在本书的前半部分，我们建立了一个关于环境的静态认知——如何用神经场表达路网、障碍物和几何结构。然而，自动驾驶与具身智能面临的终极挑战始终是<strong>动态性</strong>。世界不是静止的舞台，而是一个充满不确定性的多主体博弈场。</p>
+<p>当我们谈论“预测”时，传统视角往往将其视为一个几何问题：画出每个障碍物未来的几条线。但在神经空间场的方法论中，预测的本质是<strong>重构未来的时空势能面（Spatiotemporal Potential Surface）</strong>。一个预测模型不仅要回答“他在哪里”，更要回答“空间的哪一部分被占据”、“流动的趋势指向何方”以及“交互产生的排斥力有多大”。</p>
+<p>本章将深入探讨多智能体轨迹预测的内部机制，并重点阐述如何将这些离散的、稀疏的预测结果，升维（Lift）为连续的密度场（Density Field）与流场（Flow Field）。这一转变是将感知预测与下游基于场的规划（Field-based Planning）无缝接合的关键。我们将看到，当智能体数量增加时，微观的个体交互将涌现出宏观的流体动力学特征，从而允许我们用物理场的语言来描述复杂的交通行为。</p>
+<hr />
+<h2 id="112">11.2 轨迹预测任务与多模态输出</h2>
+<h3 id="1121">11.2.1 贝叶斯视角下的预测问题</h3>
+<p>轨迹预测在数学上是一个条件概率密度估计问题。给定场景的历史观测 $\mathbf{X}$ 和环境上下文（地图）$\mathcal{M}$，我们需要推断未来状态 $\mathbf{Y}$ 的分布。</p>
+<p>$$
+\mathbf{X} = \{ s_i^{(t-H:t)} \}_{i=1}^N, \quad \mathbf{Y} = \{ s_i^{(t+1:t+T)} \}_{i=1}^N
+$$</p>
+<p>其中 $s_i$ 是智能体 $i$ 的状态（位、速度、航向角）。我们的目标是建模后验分布 $P(\mathbf{Y} | \mathbf{X}, \mathcal{M})$。</p>
+<h3 id="1122-multi-modality">11.2.2 多模态（Multi-modality）的本质困难</h3>
+<p>驾驶场景中存在固有的随机性（Aleatoric Uncertainty）和意图的多样性。一个简单的路口场景，驾驶员可能选择左转、直行或右转。这种离散的意图分叉导致未来状态分布呈现高度的<strong>非高斯性（Non-Gaussian）</strong>和<strong>多峰性（Multi-modal）</strong>。</p>
+<p>如果天真地使用 L2 损失（最小均方误差 MSE）训练回归网络，模型将收敛到所有可能模式的<strong>条件期望（Conditional Mean）</strong>。</p>
+<blockquote>
+<p><strong>Rule-of-Thumb</strong>: 在多模态分布中，期望值往往位于概率密度极低的区域。例如，左转轨迹群与右转轨迹群的均值是一条撞向路中心隔离带的轨迹。因此，<strong>禁止在多模态预测任务中直接使用单一的 MSE Loss</strong>。</p>
+</blockquote>
+<h3 id="1123">11.2.3 建模范式的演进</h3>
+<p>为了捕捉这种多模态性，学术界发展出了几种主流范式，它们都可以映射到场的表示中：</p>
+<ol>
+<li>
+<p><strong>混合密度网络 (MDN / GMM)</strong>:
+    直接输出 $K$ 个高斯分量的混合系数 $\pi_k$、均值 $\mu_k$ 和协方差 $\Sigma_k$。
+    $$ P(Y|X) = \sum_{k=1}^K \pi_k(X) \mathcal{N}(Y; \mu_k(X), \Sigma_k(X)) $$
+这种方法直观且解析可导，便于转化为高斯势场。</p>
+</li>
+<li>
+<p><strong>基于锚点/目标的方法 (Anchor/Goal-based)</strong>:
+    预先定义密集的候选目标点（如车道中心线上的点），将预测问题转化为分类问题（去哪个目标？）加局部回归问题（到达目标的具体路径）。</p>
+</li>
+<li>
+<p><strong>生成式模型 (CVAE / GAN / Diffusion)</strong>:
+    引入隐变量 $z \sim \mathcal{N}(0, I)$，通过采样 $z$ 来生成多样的轨迹。特别是近期的扩散模型（Diffusion Models），通过逆向去噪过程生成轨迹，能够极好地覆盖复杂的数据分布，天然适合生成连续的轨迹流形。</p>
+</li>
+</ol>
+<hr />
+<h2 id="113-transformer">11.3 图网络、Transformer 与交互建模</h2>
+<p>预测单个粒子的物理运动是简单的（牛顿学+卡尔曼滤波），难点在于<strong>交互（Interaction）</strong>。交互是智能体之间不可见的“力”，是社会势场（Social Potential Field）的梯度体现。</p>
+<h3 id="1131-scene-graph">11.3.1 场景图（Scene Graph）构建</h3>
+<p>我们将时刻 $t$ 的场景建模为一个异构图 $\mathcal{G}_t = (\mathcal{V}, \mathcal{E})$：</p>
+<ul>
+<li><strong>Agent 节点</strong>: 包含历史轨迹编码、物体类型（车、人）。</li>
+<li><strong>Map 节点</strong>: 包含车道线向量、红绿灯状态。</li>
+<li><strong>边</strong>: 动态建立的连接，表示注意力或物理邻近性。</li>
+</ul>
+<h3 id="1132">11.3.2 注意力机制与社会力</h3>
+<p>Transformer 的 Self-Attention 机制提供了一种完美的交互建模数学工具。对于智能体 $i$，其受到的社会影响聚合为：
+$$
+\text{Social_Context}_i = \sum_{j \in \mathcal{N}(i)} \alpha_{ij} \cdot \text{Value}(h_j)
+$$
+其中注意力权重 $\alpha_{ij}$ 可以被解释为<strong>交互强度</strong>。</p>
+<ul>
+<li>$\alpha_{ij} \to 0$: 智能体 $j$ 对 $i$ 无影响（例如 $j$ 在 $i$ 身后很远）。</li>
+<li>$\alpha_{ij} \to 1$: 智能体 $j$ 对 $i$ 极为关键（例如 $j$ 是 $i$ 前方的急刹车车辆）。</li>
+</ul>
+<p><strong>ASCII 图解：注意力权重的物理意义</strong></p>
+<div class="codehilite"><pre><span></span><code>      [Car B]
+         |
+         | (High Attention score: Following relation)
+         v
+      [Car A] &lt;---- (Low Attention: Car C is far away) ---- [Car C]
+
+Context Vector for A = w1 * B_feat + w2 * C_feat
+Intuitively: w1 &gt;&gt; w2
+</code></pre></div>
+
+<p>这种机制实际上是在隐空间中学习了一种<strong>社会力模型（Social Force Model）</strong>，其中 Query-Key 的匹配程度决定了“力”的作用范围。</p>
+<hr />
+<h2 id="114">11.4 从“轨迹集”到“密度场 / 流场”的转换</h2>
+<p>这是连接本书第一篇（基础）与第二篇（应用）的枢纽。传统的预测模块输出的是一组离散坐标点 $\{ (x,y)_t \}_{k=1}^K$，但神经规划器（Neural Planner）往往需要在一个连续可微的<strong>Cost Map</strong>上进行梯度下降。因此，我们需要通过<strong>核密度估计（KDE）</strong>或<strong>抛雪球算法（Splatting）</strong>将轨迹“场化”。</p>
+<h3 id="1141-occupancy-density-field">11.4.1 占密度场 (Occupancy Density Field)</h3>
+<p>为了得到 $t$ 时刻位置 $x$ 处的被占据概率 $\rho(x,t)$，我们将所有智能体 $i$ 的所有模态 $k$ 的预测分布进行叠加。假设第 $i$ 个智能体的第 $k$ 个模态预测为高斯分布 $\mathcal{N}(\mu_{i,k}^t, \Sigma_{i,k}^t)$，置信度为 $\pi_{i,k}$：
+$$
+\rho(x, t) = \mathcal{A}\left( \sum_{i=1}^N \sum_{k=1}^K \pi_{i,k} \cdot \frac{1}{|2\pi\Sigma_{i,k}^t|^{1/2}} \exp\left( -\frac{1}{2}(x - \mu_{i,k}^t)^T (\Sigma_{i,k}^t)^{-1} (x - \mu_{i,k}^t) \right) \right)
+$$
+其中 $\mathcal{A}(\cdot)$ 是聚合函数，常用的有：</p>
+<ul>
+<li><strong>Max</strong>: $\max_i (\dots)$，表示最坏情况，适用于安全保守估计。</li>
+<li><strong>Soft-Or</strong>: $1 - \prod_i (1 - p_i)$，表示概率的逻辑或（假设独立）。</li>
+<li><strong>Clamped Sum</strong>: $\min(1, \sum p_i)$，计算密度堆积。</li>
+</ul>
+<h3 id="1142-neural-flow-field">11.4.2 神经流场 (Neural Flow Field)</h3>
+<p>除了占据概率，我们需要知道场中每一点的“运动趋势”。这定义了<strong>流场</strong> $\mathbf{v}(x, t) \in \mathbb{R}^2$。
+流场不是简单的速度平均，而是<strong>概率加权速度场</strong>。对于空间点 $x$，其流速由经过该点附近的轨迹速度决定：
+$$
+\mathbf{v}_{field}(x, t) = \frac{\sum_{i,k} w_{i,k}(x) \cdot \mathbf{v}_{i,k}^t}{\sum_{i,k} w_{i,k}(x) + \epsilon}
+$$
+其中权重 $w_{i,k}(x)$ 通常即为该轨迹在该点的概率密度值。</p>
+<ul>
+<li><strong>物理意义</strong>: 如果你在位置 $x$，大概率会跟随主流车流的速度向量运动。这为规划器提供了顺势而为（Go with the flow）的梯度指引。</li>
+</ul>
+<hr />
+<h2 id="115">11.5 群体视角：交通流与连续性方程</h2>
+<p>当智能体数量 $N$ 增大（如拥挤的人群、早高峰的高速公路），离散的个体特征逐渐模糊，系统展现出<strong>流体</strong>特性。</p>
+<h3 id="1151">11.5.1 宏观交通流模型</h3>
+<p>我们可以借鉴流体力学中的 Navier-Stokes 方程简化版来描述交通群体。
+令 $\rho(x,t)$ 为密度场，$\mathbf{v}(x,t)$ 为速度场。交通流遵循<strong>连续性方程（质量守恒）</strong>：
+$$
+\frac{\partial \rho}{\partial t} + \nabla \cdot (\rho \mathbf{v}) = 0
+$$
+这意味着密度场随时间的演化不是随意的，而是由流场输运（Transport）的。
+在神经场预测模型中，这一物理约束可以作为一个正则化项（Regularization Loss）加入训练，强迫模型生成的未来场在物理上是一致的，防止车辆在预测中凭空消失或出现。</p>
+<h3 id="1152">11.5.2 拥堵波的传播</h3>
+<p>在场视角下，我们能清晰地观察到<strong>反向传播的拥堵波（Shockwaves）</strong>。</p>
+<ul>
+<li>当前方发生事故，低速高密度区域会向后方（即车辆驶来的方向）移动。</li>
+<li>传统的轨迹预测很难捕捉这种“波”的整体性。</li>
+<li>场预测模型通过学习时空卷积，能够预测出这堵“概率高墙”的移动，从而指导自车提前换道或减速，而不是等到看见前车刹车灯才反应。</li>
+</ul>
+<hr />
+<h2 id="116">11.6 不确定性显式表示与安全包络</h2>
+<p>在神经空间场中，安全性不再是二元的（碰撞/未碰撞），而是基于<strong>风险势能（Risk Potential）</strong>的连续谱。</p>
+<h3 id="1161-temporal-diffusion">11.6.1 不确定性的时间扩散 (Temporal Diffusion)</h3>
+<p>随着预测时间 $t$ 推移，无论是卡尔曼滤波还是深度神经网络，预测分布的协方差 $\Sigma_t$ 都会变大。</p>
+<ul>
+<li><strong>现象</strong>: 预测的概率团（Blob）会随着时间变大、变淡。</li>
+<li><strong>数学描述</strong>: 类似于热传导方程或扩散方程，概率密度随时间弥散。</li>
+</ul>
+<h3 id="1162-probabilistic-safety-envelope">11.6.2 概率安全包络 (Probabilistic Safety Envelope)</h3>
+<p>为了在规划中保证安全，我们需要从密度场中提取<strong>安全包络</strong>。对于给定的风险容忍度 $\epsilon$（例如 0.01% 碰撞概率），时刻 $t$ 的禁行区域 $\mathcal{O}_t$ 定义为：
+$$
+\mathcal{O}_t(\epsilon) = \{ x \in \mathbb{R}^2 \mid \rho(x, t) &gt; \epsilon \}
+$$</p>
+<p>这一集合通常呈现为一个个随时间膨胀的“喇叭口”或“气泡”。</p>
+<ul>
+<li><strong>规划启示</strong>: 这种膨胀迫使规划器在应对远期未来时，保持更大的横向和纵向安全距离。这与人类驾驶员“越远看不清，留的余量大”的直觉完全一致。</li>
+</ul>
+<hr />
+<h2 id="117">11.7 本章小结</h2>
+<p>本章完成了从“点”到“场”的关键跳跃：</p>
+<ol>
+<li><strong>预测范式</strong>：从单一确定性轨迹转向多模态概率分布，使用 GMM 或生成模型捕捉驾驶意图的分叉。</li>
+<li><strong>交互机制</strong>：利用图神经网络和 Attention 机制，将智能体间的社会力转化为隐空间的权重。</li>
+<li><strong>场化映射（Field Mapping）</strong>：通过高斯混合叠加和加权平均，将离散的预测轨迹集转换为连续可微的<strong>占据密度场</strong>和<strong>速度流场</strong>。</li>
+<li><strong>物理一致性</strong>：引入连续性方程约束，确保预测场符合宏观流体动力学规律。</li>
+<li><strong>安全表征</strong>：通过不确定性的扩散模型，构建随时间动态膨胀的概率安全包络。</li>
+</ol>
+<p>至此，我们将动态环境完全参数化为一组随时间演化的神经场。下一章，我们将探讨在这个场中，机器人手臂如何利用类似的“可操作性场（Affordance Field）”进行精细操作。</p>
+<hr />
+<h2 id="118-gotchas">11.8 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1-the-trap-of-mean-regression">1. 均值回归陷阱 (The Trap of Mean Regression)</h3>
+<ul>
+<li><strong>错误</strong>: 使用 MSE Loss 训练多模态数据。</li>
+<li><strong>后果</strong>: 模型预测出一条“折中”轨迹。例如，在前车可能急刹也可能加速时，预测匀速；在路口预测车撞向分流岛。</li>
+<li><strong>调试</strong>: 检查验证集上的可视化。如果预测轨迹总是位于所有可能真值的中间且从不发生偏转，大概率是 Loss 设计错误。应使用 Winner-Takes-All (WTA) 策略或 NLL Loss。</li>
+</ul>
+<h3 id="2-causal-confusion">2. 幽灵刹车与因果倒置 (Causal Confusion)</h3>
+<ul>
+<li><strong>错误</strong>: 模型过度依赖刹车灯等视觉特征，而非物理状态，或者学到了错误的因果性（如“如果我减速，前车就会变道”——实际上是因为前车变道我才减速）。</li>
+<li><strong>后果</strong>: 这是一个模仿学习中的常见问题，导致“惯性”预测。</li>
+<li><strong>对策</strong>: 在输入端引入 <strong>History Dropout</strong>，随机遮挡部分历史帧，强迫模型基于物体动力学（Dynamics）而简单的图像相关性进行推断。</li>
+</ul>
+<h3 id="3">3. 场分辨率与计算爆炸</h3>
+<ul>
+<li><strong>错误</strong>: 试图在高分辨率网格（如 $1000 \times 1000$）上直接计算所有智能体的高斯叠加。</li>
+<li><strong>后果</strong>: 推理延迟极高，无法实时。</li>
+<li><strong>Trick</strong>:<ul>
+<li><strong>稀疏更新</strong>: 只在感兴趣区域（ROI）或规划轨迹附近计算场值。</li>
+<li><strong>GPU Shader化</strong>: 利用 GPU 的并行光栅化能力（类似渲染管线）来加速高斯核的“渲染”过程。</li>
+<li><strong>隐式查询</strong>: 训练一个由坐标 $(x,y,t)$ 直接映射到密度 $\rho$ 的 MLP，只在需要梯度的点查询，而不是生成整张图。</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-frozen-world-assumption">4. 冻结世界假设 (Frozen World Assumption)</h3>
+<ul>
+<li><strong>错误</strong>: 预测模块一次性输出未来 5s 轨迹，规划模块规划 5s，假设其他车不会对自车的<strong>新动作</strong>做出反应。</li>
+<li><strong>后果</strong>: 规划器过于保守（不敢变道，以为后车不会让）或过于激进（强行加塞，以为前车会避让）。</li>
+<li><strong>进阶</strong>: 这属于开环预（Open-loop）。理想的方案是条件预测（Conditional Prediction）或闭环交互模拟，但这通常计算昂贵。工程上的折中是极高频的重规划（如 10Hz），不断刷新预测场。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter10.html" class="nav-link prev">← 第10章 社交势场与多主体驾驶</a><a href="chapter12.html" class="nav-link next">第12章 Manipulation 中的 Dense Affordance 与 Q‑map →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第9章 BEV Occupancy、Flow 与 World Model</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章 引言：从轨迹到神经空间场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章 数学基础：连续空间上的概率与场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章 经典势场与占据栅格方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章 神经隐式场与空间表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章 神经 Cost Map 与值函数场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章 自动驾驶场景中的场表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章 IRL 与从示范中学习 Cost Map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章 Affordance Learning 与 CAL 框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章 BEV Occupancy、Flow 与 World Model</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章 社交势场与多主体驾驶</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章 多智能体轨迹预测与群体动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章 Manipulation 中的 Dense Affordance 与 Q‑map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章 强化学习中的 Q-map 与 All-Goals Q</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章 神经场与平均场强化学习理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章 工程化：从数据到神经空间场系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章 前沿方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="9-bev-occupancyflow-world-model">第9章 BEV Occupancy、Flow 与 World Model</h1>
+<h2 id="91">9.1 开篇：从“看见”到“预见”的场演化</h2>
+<p>在自动驾驶的经典感知栈中，世界是由离散的物体（Objects）组成的：车辆是边界框（Bounding Box），行人是圆柱体。这种<strong>拉格朗日（Lagrangian）视角</strong>试图追踪每一个个体的身份和轨迹。然而，面对复杂的城市环境——如连绵的施工围挡、异形工程车、密集的人群或被遮挡了一半的物体——“先检测，后跟踪”的范式显得捉襟见肘。一旦检测器失效（False Negative），下游的预测和规划将无从谈起。</p>
+<p>本章将引领读者进入<strong>欧拉（Eulerian）视角</strong>。我们不再执着于问“那是什么物体？”，而是问“这块空间未来会被占据吗？”以及“这块空间的物质向哪里动？”。我们将建立一个基于 <strong>BEV (Bird's Eye View)</strong> 的时空场模型。</p>
+<p>这一章的核心在于<strong>World Model（世界模型）</strong>的概念。如果说感知是“把现在的世界映射到隐空间”，那么世界模型就是“在隐空间中推演未来的平行宇宙”。通过结合 Occupancy Grid（占据栅格）的鲁棒性和 Optical Flow（光流）的动力学特性，我们将构建一个能够不仅能“看见”当前，更能基于物理常识“预见”未来的神经模拟器。这是迈向端到端自动驾驶和通用具身智能的关键一步，因为它允许智能体在不做任何危险实车动作的情况下，在“大脑”中预演千万次可能的未来。</p>
+<hr />
+<h2 id="92">9.2 文字论述</h2>
+<h3 id="921-occupancy-grid">9.2.1 Occupancy Grid 预测：多时间步占据场</h3>
+<p>预测问题的本质是估计后验概率 $P(O_{t+1:t+H} \mid X_{t-k:t})$，其中 $O$ 是占据状态，$X$ 是传感器观测。在 BEV 空间下，这意味着我们需要生成一系列随时间演化的 2D 图像</p>
+<h4 id="_1">离散化与分类分布</h4>
+<p>最直接的建模方式是将 BEV 平面网格化（例如 $200 \times 200$ 的网格，每格 $0.5m$）。对于每个网格单元 $(i, j)$ 和未来时刻 $\tau$，网络输出一个分类分布：
+$$ p_{i,j}^\tau \in \Delta^{C-1} $$
+其中 $C$ 通常取 3 类：<strong>Free (空闲)</strong>、<strong>Occupied (占据)</strong>、<strong>Unknown (未知/遮挡)</strong>。</p>
+<p>这种像素级预测的最大优势在于其<strong>零样本泛化能力</strong>。对于一个从未见过的异形障碍物（比如一辆翻倒的装满气球的卡车），物体检测器可能会失效，但 Occupancy 网络依然会根据激光雷达的回波判定该区域为“Occupied”。这为安全驾驶提供了底线保障。</p>
+<h4 id="blurriness">模糊性（Blurriness）与多模态未来</h4>
+<p>在训练多步预测模型时，初学者常会遇到“图像随时间迅速变模糊”的现象。
+这并非单纯的模型能力不足，而是<strong>不确定性（Aleatoric Uncertainty）</strong>的体现。未来的交通场景具有多模态特性（例如前车可能直行，也可能左转）。如果我们使用 $L_2$ 或 Cross-Entropy 损失函数训练确定性模型，模型倾向于输出所有可能模态的<strong>期望（Mean）</strong>。</p>
+<ul>
+<li>模态 A：车向左移动。</li>
+<li>模态 B：车向右移动。</li>
+<li>模型输出：车变成了一团横跨左右车道的模糊云雾。</li>
+</ul>
+<blockquote>
+<p><strong>Rule of Thumb 9.1 (模糊是特征而非Bug):</strong>
+在规划层面，一定程度的模糊是有益的，它代表了概率上的风险分布。不要盲目追求锐利的预测图像而使用 GAN 等生成对抗网络去“猜”一个单一的高频结果，除非你的规划器能够处理这种“过度自信”的幻觉。</p>
+</blockquote>
+<h3 id="922-occupancy-flow-velocity-field">9.2.2 Occupancy Flow / Velocity Field：群体流场建模</h3>
+<p>静态的 Occupancy 序列丢失了帧与帧之间的<strong>对应关系（Correspondence）</strong>。规划器不仅需要知道“哪里有车”，还需要知道“这辆车是那辆车移动过来的”，以便估计速度和加速度。</p>
+<p>在此，我们引入流体力学的视角。我们将交通流视一种可压缩流体，定义一个速度矢量场（Velocity Field）或流场（Flow Field） $V(x, y, t) \in \mathbb{R}^2$。</p>
+<h4 id="_2">输运方程与一致性约束</h4>
+<p>理想情况下，占据概率的演化应遵循<strong>对流扩散方程（Advection-Diffusion Equation）</strong>的变体。忽略扩散项，纯对流（Advection）过程可描述为：
+$$ \frac{\partial O}{\partial t} + \nabla \cdot (O \mathbf{v}) = 0 $$
+这意味着 t+1 时刻某位置的占据概率，是由 t 时刻上游位置的概率“流”过来的。</p>
+<p>在深度学习实现中，我们通常显式预测一个 <strong>Backward Flow (反向流)</strong> $\mathcal{F}_{t \leftarrow t+1}$。
+$$ O_{t+1}(p) \approx \text{Sample}(O_t, p + \mathcal{F}_{t \leftarrow t+1}(p)) $$
+通过这种 <strong>Warping (扭曲)</strong> 操作，我们强制网络学习到的占据预测与流场预测保持物理上的一致性。如果占据图显示车向前移了，那么流场必须有对应的向前矢量，否则 Loss 会急剧增加。</p>
+<h4 id="vs">实例流 vs. 语义流</h4>
+<p>Occupancy Flow 不仅仅是像素的移动，它隐含了实例分割的信息。空间上相邻且流场矢量一致的像素点，大概率属于同一个刚体物体。这种“自底向上”的运动聚类，使得我们无需显式做 3D Bounding Box 检测，也能理解物体的运动趋势。</p>
+<h3 id="923-occupancy-flow-4d">9.2.3 隐式 Occupancy Flow：用神经隐式场编码 4D 时空</h3>
+<p>传统的 3D 卷积（Conv3D）或 ConvRNN 在处理高分辨率 4D 时空（$H \times W \times Z \times T$）时，显存消耗呈立方级增长。为了打破分辨率限制，我们可以采用<strong>神经隐式表示（Neural Implicit Representations）</strong>。</p>
+<p>我们将时空场建模为一个连续函数 $f_\theta$，输入时空坐标，输出该点的属性：
+$$ f_\theta(x, y, z, t) \rightarrow (\sigma, \mathbf{v}, \mathbf{c}) $$</p>
+<ul>
+<li>$\sigma$: 占据密度 (Density)</li>
+<li>$\mathbf{v}$: 瞬时速度 (Velocity)</li>
+<li>$\mathbf{c}$: 语义特征 (Semantics)</li>
+</ul>
+<h4 id="ode">神经 ODE 与连续推演</h4>
+<p>利用神经常微分方程（Neural ODE），我们可以通过积速度场来推演状态：
+$$ \mathbf{z}(t + \Delta t) = \mathbf{z}(t) + \int_t^{t+\Delta t} \mathbf{v}(\mathbf{z}(\tau), \tau) d\tau $$
+这种方法的巨大优势在于<strong>时间分辨率的解耦</strong>。</p>
+<ul>
+<li>训练时：可以使用 10Hz 的传感器数据作为监督。</li>
+<li>推理时：如果高速场景下的 MPC 需要 100Hz 的碰撞检测，我们只需在 ODE 求解器中设定更细的步长，即可查询任意时刻的占据状态，而无需重新运行庞大的主干网络。</li>
+</ul>
+<h3 id="924-world-model">9.2.4 World Model 视角：用神经场预测未来世界演化</h3>
+<p>World Model 的核心在于：它不仅仅是视频预测（Video Prediction），它是<strong>以动作为条件（Action-Conditioned）</strong>的状态转移模型。</p>
+<h4 id="_3">形式化定义</h4>
+<p>定义状态 $S_t$（可以是 BEV 特征图或 Latent Vector），自车动作 $a_t$（油门、转向），观测 $O_t$。世界模型通常包含三个部分：</p>
+<ol>
+<li><strong>Encoder (感知):</strong> $S_t = E(O_t, S_{t-1})$</li>
+<li><strong>Transition (动力学):</strong> $\hat{S}_{t+1} \sim P(S_{t+1} \mid S_t, a_t)$</li>
+<li><strong>Decoder (观测重建):</strong> $\hat{O}_{t+1} \sim P(O_{t+1} \mid S_{t+1})$ 或 直接解码 Cost/Affordance。</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="c">      </span><span class="nb">+---------+</span><span class="c">        </span><span class="nb">+---------+</span>
+<span class="c">      | Previous|        |  Current|</span>
+<span class="c">      |  State  |        |  Action |</span>
+<span class="c">      |  S_{t}  |        |   a_{t} |</span>
+<span class="c">      </span><span class="nb">+---------+</span><span class="c">        </span><span class="nb">+---------+</span>
+<span class="c">            \                 /</span>
+<span class="c">             \               /</span>
+<span class="c">              v             v</span>
+<span class="c">        </span><span class="nb">+-------------------------+</span>
+<span class="c">        |      World Model        |</span>
+<span class="c">        |    (Transition P)       | </span><span class="nv">&lt;</span><span class="nb">---</span><span class="c"> Latent Dynamics</span>
+<span class="c">        </span><span class="nb">+-------------------------+</span><span class="c">      (Transformer/RNN)</span>
+<span class="c">                    |</span>
+<span class="c">                    v</span>
+<span class="c">      </span><span class="nb">+-----------------------------+</span>
+<span class="c">      | Predicted Next State S_{t</span><span class="nb">+</span><span class="c">1}|</span>
+<span class="c">      </span><span class="nb">+-----------------------------+</span>
+<span class="c">       /            |            \</span>
+<span class="c">      v             v             v</span>
+<span class="nb">+-----------+</span><span class="c"> </span><span class="nb">+-----------+</span><span class="c"> </span><span class="nb">+-----------+</span>
+<span class="c">| Occupancy | |   Flow    | |   Cost    | </span><span class="nv">&lt;</span><span class="nb">---</span><span class="c"> Decoders</span>
+<span class="c">|   Head    | |   Head    | |   Head    |</span>
+<span class="nb">+-----------+</span><span class="c"> </span><span class="nb">+-----------+</span><span class="c"> </span><span class="nb">+-----------+</span>
+</code></pre></div>
+
+<h4 id="dreaming-interactions">幻想交互 (Dreaming Interactions)</h4>
+<p>与传统的轨迹预测不同，World Model 允许自车动作 $a_t$ 改变环境状态。虽然在短期内，自车动作不太可能改变其他车辆的物理位置，但在长期（&gt;3秒），自车的减速可能诱发后车的变道，自车的激进变道可能迫使旁车避让。
+优秀的 World Model 能够捕捉这种<strong>博弈与交互</strong>，这通常通过在 Latent Space 中使用 Transformer 或 GNN 建模 Agent 之间的注意力来实现。</p>
+<h3 id="925-world-model-sampling-cem-value-iteration">9.2.5 用 World Model 做规划：Sampling / CEM / Value Iteration</h3>
+<p>一旦拥有了可微分或可快速推演的 World Model，规划问题就变成了在模型中寻找最优动作序列 $a_{0:H}$ 的优化问题。</p>
+<h4 id="1-cem-">1. 交叉熵方法 (CEM) - 基于采样的优化</h4>
+<p>这是目前最流行的方法，因为它不需要模型完全可微，且不易陷入局部极小值。</p>
+<ul>
+<li><strong>Step 1:</strong> 初始化动作分布（如高斯分布 $\mathcal{N}(\mu, \Sigma)$）。</li>
+<li><strong>Step 2:</strong> 从分布中采样 $N$ 条动作列。</li>
+<li><strong>Step 3:</strong> 将动作序列输入 World Model 进行“幻想”，得到未来的 Occupancy/Cost 场。</li>
+<li><strong>Step 4:</strong> 评估每条序列的累积代价（碰撞概率 + 舒适度 + 进度）。</li>
+<li><strong>Step 5:</strong> 选取代价最低的 Top-K 条序列（Elites），重新拟合高斯分布的参数 $\mu, \Sigma$。</li>
+<li><strong>Step 6:</strong> 重复迭代直至收敛。</li>
+</ul>
+<h4 id="2-gradient-descent">2. 梯度下降 (Gradient Descent)</h4>
+<p>如果 World Model 是完全可微的（包括从 Occupancy 到 Collision Loss 的计算），我们可以直接对动作 $a$ 求梯度：
+$$ a \leftarrow a - \eta \nabla_a \sum_{t=1}^H J(\text{Model}(S_t, a_t)) $$
+这种方法收敛快，但对初始化敏感，容易陷入局部最优（例如陷入两条车道中间）。通常结合 CEM 使用：先用 CEM 找粗解，再用梯度精修。</p>
+<h3 id="926-occupancy-flow-cost-q-field">9.2.6 Occupancy / Flow 场与 Cost / Q-field 的联合学习</h3>
+<p>在一个高效的系统中，我们不应该只预测物理量（占据），还应该预测经济量（价值）。</p>
+<ul>
+<li><strong>联合学习架构</strong>: Encoder 共享，Decoder 分出多个头。</li>
+<li><strong>互补性</strong>:<ul>
+<li><strong>Occupancy $\to$ Value</strong>: 占据预测教会了 Value 网络哪里是硬约束（绝对不能去的地方，Value极低）。</li>
+<li><strong>Value $\to$ Flow</strong>: 价值场的梯度方向往往暗示了合理的交通流向（车流总是向着价值高的地方流动）。</li>
+</ul>
+</li>
+</ul>
+<p>这种联合训练使得 Latent Space 能够同时编码几何结构和任务语义。在推理时，我们甚至可以不需要显式解码出 Occupancy Image，直接在 Latent Feature 上进行规划，这就是所谓的 <strong>Latent Planning</strong>。</p>
+<h3 id="927-world-model">9.2.7 大规模城市级 World Model</h3>
+<p>随着数据量的爆发，自动驾驶领域正在经历类似 NLP 领域的 Scaling Law。大规模 World Model（如基于 Video Generation 或 Token-based 的模型）正在兴起。</p>
+<h4 id="token-autoregressive-modeling">离散化 Token 与 Autoregressive Modeling</h4>
+<p>为了处理长尾场景，现代方法借鉴了 VQ-VAE 的思路，将 BEV 特征图量化为离散的 <strong>Codebook Indices (Tokens)</strong>。
+于是，驾驶场景的演化变成了 Token 序列的预测问题，可以使用类似 GPT 的 Transformer 架构进行训练：
+$$ P(S_{t+1} \mid S_{t}) \approx P(Tokens_{t+1} \mid Tokens_{t}) $$</p>
+<p>这类模型的强大之处在于，它们在大规模数据上训练后，能够涌现出对物理常识的理解。比如，看到路边有球滚出来，模型预测的 Occupancy Flow 可能会自动显示出车辆减速的趋势，即使没有显式的规则约束。</p>
+<hr />
+<h2 id="93">9.3 本章小结</h2>
+<p>本章构建了基于场的动态预测与规划系统的完整图景：</p>
+<ol>
+<li><strong>状态重构</strong>：从稀疏的物体列表转向了稠密的 <strong>BEV Occupancy</strong>，解决了开放世界中的一般障碍物表示问题。</li>
+<li><strong>动力学注入</strong>：通过 <strong>Flow Field</strong> 和 <strong>输运方程</strong>，赋予了静态栅格时间上的连续性和物理约束，使网络学会了“物体守恒”和“运动惯性”。</li>
+<li><strong>决策核心</strong>：定义了 <strong>World Model</strong> 为 $S_{t+1} \sim P(S \mid S, a)$，将预测和规划统一在同一个可微的仿真框架内。</li>
+<li><strong>优化求解</strong>：展示了如何利用 <strong>CEM</strong> 等采样方法或梯度方法，在这个神经模拟器中搜索出安全、高效的驾驶策略。</li>
+</ol>
+<p>关键概念回顾：</p>
+<ul>
+<li><strong>Eulerian View</strong>: 关注空间位置状态的变化，而非物体个体的移动。</li>
+<li><strong>Scene Flow / Warping</strong>: 连接前后帧的物理桥梁。</li>
+<li><strong>Action-Conditioned Prediction</strong>: 区分“看视频”与“做决策”的关键。</li>
+</ul>
+<hr />
+<h2 id="94-gotchas">9.4 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1-the-vanishing-vehicle-problem">1. 消失的车辆 (The Vanishing Vehicle Problem)</h3>
+<ul>
+<li><strong>现象</strong>: 在预测未来几秒的 Occupancy 时，移动的车辆逐渐变淡，最后完全消失，仿佛蒸发了一样。</li>
+<li><strong>原因</strong>:<ul>
+<li>循环网络（RNN）中的梯度消失。</li>
+<li>Warping 操作中的双线性插值导致高频信息（锐利的边缘）不断被平滑，多次迭代后变成背景噪声。</li>
+<li>损失函数中背景（Free space）权重过大，网络倾向于预测“空地”以最小化整体 Loss。</li>
+</ul>
+</li>
+<li><strong>调试技</strong>:<ul>
+<li>使用 <strong>Instance Balance Loss</strong> 或 <strong>OHEM (Online Hard Example Mining)</strong>，增加前景物体的权重。</li>
+<li>在 Latent Space 进行长时序推演，只在最后一步解码为 Image，而不是在 Image Space 循环 Warp。</li>
+<li>引入 <strong>Skip Connections</strong> 传递静态背景信息。</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-ghosting-and-smearing">2. 鬼影与拖尾 (Ghosting and Smearing)</h3>
+<ul>
+<li><strong>现象</strong>: 预测的车辆后面拖着长长的尾巴，或者原来的位置没有被清空。</li>
+<li><strong>原因</strong>: Flow 预测不准确，未能将上一帧的像素完全搬运走；或者 Recurrent 单元这记住了过多的历史惯性。</li>
+<li><strong>调试技巧</strong>:<ul>
+<li>可视化 Flow Field，检查是否在物体边缘有清晰的运动边界。</li>
+<li>施加 <strong>Cycle Consistency Loss</strong>（前向流和后向流应互逆）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-the-freezing-robot-problem">3. 规划器陷入“冻结机器人” (The Freezing Robot Problem)</h3>
+<ul>
+<li><strong>现象</strong>: World Model 预测未来不确定性很大（模糊一团），规划器发现无论往哪走都会碰到概率不为 0 的障碍，于是定原地停车。</li>
+<li><strong>原因</strong>: 模型混淆了“认知不确定性”（数据不足，我不知道那是不是墙）和“偶然不确定性”（那是行人，但他可能走也可能停）。</li>
+<li><strong>调试技巧</strong>:<ul>
+<li>区分并显式建模认知不确定性（Epistemic Uncertainty）。</li>
+<li>在规划 Cost 中引入风险容忍度，或者使用 <strong>Conditional Prediction</strong>（假设行人让路的情况下，我该怎么走）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="4-exposure-bias">4. 训练与推理的分布偏移 (Exposure Bias)</h3>
+<ul>
+<li><strong>现象</strong>: 单步预测指标（IoU）很高，但在闭环测试中，一旦有一点误差，误差会迅速累积，导致模型崩溃。</li>
+<li><strong>原因</strong>: 训练时总是用 Ground Truth 的上一帧来预测下一帧（Teacher Forcing），而推理时只能用自己预测的上一帧作为输入。</li>
+<li><strong>调试技巧</strong>:<ul>
+<li>在训练中引入 <strong>Scheduled Sampling</strong>，逐渐让模型使用自己的预测作为输入。</li>
+<li>加入一定量的噪声扰动训练，提高模型的鲁棒性。</li>
+</ul>
+</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter8.html" class="nav-link prev">← 第8章 Affordance Learning 与 CAL 框架</a><a href="chapter10.html" class="nav-link next">第10章 社交势场与多主体驾驶 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

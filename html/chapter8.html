@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第8章 Affordance Learning 与 CAL 框架</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章 引言：从轨迹到神经空间场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章 数学基础：连续空间上的概率与场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章 经典势场与占据栅格方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章 神经隐式场与空间表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章 神经 Cost Map 与值函数场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章 自动驾驶场景中的场表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章 IRL 与从示范中学习 Cost Map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章 Affordance Learning 与 CAL 框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章 BEV Occupancy、Flow 与 World Model</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章 社交势场与多主体驾驶</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章 多智能体轨迹预测与群体动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章 Manipulation 中的 Dense Affordance 与 Q‑map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章 强化学习中的 Q-map 与 All-Goals Q</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章 神经场与平均场强化学习理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章 工程化：从数据到神经空间场系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章 前沿方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="8-affordance-learning-cal">第8章 Affordance Learning 与 CAL 框架</h1>
+<h2 id="1">1. 开篇</h2>
+<p>在前几章中，我们通过占据栅格（Occupancy Grid）解决了“哪里有物体”的问题，通过代价地图（Cost Map）和 IRL 解决了“去哪里代价低”的问题。然而，人类驾驶员在观察世界时，看到的不仅仅是障碍物的几何形状或抽象的代价值，而是看到了一种<strong>“行动的可能性”</strong>。当我们看到前车留出的空隙时，我们看到的是“可插入性”；当我们看到红灯时，我们看到的是“不可通行性”。</p>
+<p>这种源于生态心理学的概念被称为 <strong>Affordance（可供性）</strong>。在自动驾驶的神经场方法中，Affordance 不再是一个简单的分类标签，而被重新定义为一种分布在 BEV（鸟瞰图）空间上的连续场。它构成了端到端自动驾驶系统中的<strong>“中间表示（Intermediate Representation）”</strong>——既不像原始图像那样高维且充满噪声，也不像最终控制指令那样极度压缩且丢失语义。</p>
+<p><strong>条件可供性学习（Conditional Affordance Learning, CAL）</strong> 框架正是基于这一理念诞生的。它主张根据驾驶意图（如导航指令），从传感器数据中提取出特定的空间可供性场，供下游规划器使用。本章将详细论述如何构建、训练以及利用这些“具备功能意义的场”，并探讨其在连接感知与控制中的核心作用。</p>
+<p><strong>学习目标</strong>：</p>
+<ul>
+<li><strong>深度理解</strong>：从 Gibson 的心理学定义到自动驾驶中的工程化定义，理解 Affordance 作为“感知-动作”接口的本质。</li>
+<li><strong>框架掌握</strong>：掌握 CAL 框架的端到端训练范式，特别是如何处理高层指令对底层场的“门控”作用。</li>
+<li><strong>场的设计</strong>：学会设计具体的 Affordance Field，括可行驶区域场、向心力场和动态交互缝隙场。</li>
+<li><strong>梯度回传</strong>：理解“可微规划器”如何作为桥梁，将规划误差转化为更新 Affordance 场的梯度信号。</li>
+</ul>
+<hr />
+<h2 id="2">2. 核心论述</h2>
+<h3 id="81-affordance-raw">8.1 自动驾驶中的 Affordance：从 Raw 场到“可控量”</h3>
+<p><strong>James J. Gibson</strong> 在 1979 年提出：“环境的 Affordance 是环境为动物提供的行为可能性，无论是好是坏。” 对于自动驾驶汽车而言，原始的传感器输入（Raw Data）包含了过多的纹理细节（如树叶的颜色、路边广告牌的内容），这些对于驾驶决策往往是冗余的。反之，传统的物体检测（Object Detection）输出的 Bounding Box 虽然过滤了纹理，但丢失了环境的连续性和细微的交互线索（如路沿的坡度、前方拥堵的疏密程度）。</p>
+<p>Affordance 在这里充当了一个<strong>低维流形映射</strong>的角色。它将高维感知空间 $\mathcal{X}$ 映射到一个紧凑的特征空间 $\mathcal{A}$，该特征空间接对应于车辆的<strong>可控自由度</strong>。</p>
+<p>形式化地，设 $I_t$ 为 $t$ 时刻的传感器输入（图像、点云），Affordance 提取函数为 $\Phi$：
+$$
+\mathcal{A}_t = \Phi(I_t, M_t)
+$$
+其中 $M_t$ 是可选的地图先验。这里的 $\mathcal{A}_t$ 不同于第 7 章的 Cost Map。</p>
+<ul>
+<li><strong>Cost Map</strong> 通常描述的是“状态的静态属性”（这里危险，那里安全）。</li>
+<li><strong>Affordance</strong> 描述的是“动作的动态许可”（这里允许左转，那里允许加速）。</li>
+</ul>
+<p>在“神经空间场”的语境下，我们将 Affordance 定义为一组对齐到车辆坐标系的 <strong>2D 图像通道（Feature Maps）</strong>。每个通道编码一种特定的行为属性：</p>
+<ol>
+<li><strong>几何可供性</strong>：路面平整度、车道曲率。</li>
+<li><strong>语义可供性</strong>：红绿灯含义（映射到停车线位置）、路权优先级。</li>
+<li><strong>动态可供性</strong>：他车未来的潜在轨迹空间。</li>
+</ol>
+<h3 id="82-cal-affordance">8.2 CAL 与可控 Affordance：中间变量作为场的投影</h3>
+<p><strong>CAL (Conditional Affordance Learning)</strong> 是目前解决端到端自动驾驶“黑盒问题”的主流方案。直接从图像回归控制指令（Image-to-Control）虽然简单，但极难调试且泛化性差。CAL 引入了显式的中间层，并将学习过程解耦。</p>
+<h4 id="821">8.2.1 核心架构</h4>
+<p>CAL 的工作流可以看作是一个条件生成过程。给定导航指令 $c$（例如：直行、左转、右转、跟随车道），网络需要“想象”出完成该指令所需关注的环境特征。</p>
+<div class="codehilite"><pre><span></span><code><span class="w">                     </span><span class="o">+-------------------+</span>
+<span class="w">                     </span><span class="o">|</span><span class="w">  </span><span class="n">High</span><span class="o">-</span><span class="n">level</span><span class="w"> </span><span class="n">Cmd</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">g</span><span class="p">.,</span><span class="w"> </span><span class="n">Turn</span><span class="w"> </span><span class="kr">Left</span><span class="p">)</span>
+<span class="w">                     </span><span class="o">+-------------------+</span>
+<span class="w">                               </span><span class="o">|</span>
+<span class="w">                               </span><span class="n">v</span><span class="w"> </span><span class="p">(</span><span class="n">Conditioning</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Gating</span><span class="p">)</span>
+<span class="o">+------------+</span><span class="w">      </span><span class="o">+-----------------------+</span><span class="w">      </span><span class="o">+----------------+</span><span class="w">      </span><span class="o">+---------+</span>
+<span class="o">|</span><span class="w"> </span><span class="n">Raw</span><span class="w"> </span><span class="n">Sensor</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="o">---&gt;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Perception</span><span class="w"> </span><span class="n">Backbone</span><span class="w">   </span><span class="o">|</span><span class="w"> </span><span class="o">---&gt;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Affordance</span><span class="w">     </span><span class="o">|</span><span class="w"> </span><span class="o">---&gt;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Planner</span><span class="w"> </span><span class="o">|</span>
+<span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">Camera</span><span class="p">)</span><span class="w">   </span><span class="o">|</span><span class="w">      </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">ResNet</span><span class="o">/</span><span class="n">Transformer</span><span class="p">)</span><span class="w">  </span><span class="o">|</span><span class="w">      </span><span class="o">|</span><span class="w"> </span><span class="n">Field</span><span class="w"> </span><span class="n">A</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="o">|</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w">      </span><span class="o">|</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">Ctrl</span><span class="w">  </span><span class="o">|</span>
+<span class="o">+------------+</span><span class="w">      </span><span class="o">+-----------------------+</span><span class="w">      </span><span class="o">+----------------+</span><span class="w">      </span><span class="o">+---------+</span>
+<span class="w">                                                         </span><span class="o">^</span>
+<span class="w">                                                         </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">Interpretability</span><span class="p">)</span>
+<span class="w">                                                </span><span class="s">&quot;Human can see this map&quot;</span>
+</code></pre></div>
+
+<h4 id="822-conditioning-mechanism">8.2.2 条件机制 (Conditioning Mechanism)</h4>
+<p>为什么强调“条件”？因为同一个物理场景在不同指令下的 Affordance 是完全不同的。</p>
+<ul>
+<li><strong>场景</strong>：车辆行驶在十字路口，左侧有对向来车，前方是直行红灯，左转是绿灯。</li>
+<li><strong>指令 A（直行）</strong>：Affordance 场应在停车线处呈现一堵“高墙”（不可通行），忽略左侧对向车。</li>
+<li><strong>指令 B（左转）</strong>：Affordance 场应显示左转路径畅通，但需要在左侧对向车轨迹处显示“潜在碰撞风险”，提示礼让。</li>
+</ul>
+<p>在神经网络实现中，这通常通过 <strong>FiLM (Feature-wise Linear Modulation)</strong> 或 <strong>Attention</strong> 机制实现：指令 $c$ 被编码为向量，用于缩放或筛选 Backbone 输出的特征图，从而生成特定于任务的场 $\mathcal{A}(x,y|c)$。</p>
+<h3 id="83-affordance">8.3 基于场的 Affordance：可行驶区域、可通过缝隙、可并线机会</h3>
+<p>在本书的方法论中，所有的 Affordance 最终都落实为 <strong>BEV 空间上的场</strong>。以下是几种关键的场设计：</p>
+<h4 id="1-generalized-drivability-field">1. 广义可行驶区域场 (Generalized Drivability Field)</h4>
+<p>这不仅仅是二值的“路/非路”分割，而是一个标量场 $D(x,y) \in [0, 1]$，表示该位置被本车占据的“物理可行性”与“合规性”的综合。</p>
+<ul>
+<li><strong>值域定义</strong>：1 表示完美路面；0.5 表示可碾压的草地或路肩（紧急避险可用）；0 表示墙壁或行人。</li>
+<li><strong>作用</strong>：规划器在这个场上寻找连通区域。</li>
+</ul>
+<h4 id="2-guidance-flow-field">2. 引导流场 (Guidance Flow Field)</h4>
+<p>为了解决“无车道线驾驶”或“复杂路口导向”问题，我们可以学习一个二维向量场 $\vec{V}(x,y) = (u, v)$。</p>
+<ul>
+<li>该场指示了车辆在位置 $(x,y)$ 处理想的<strong>瞬时移动方向</strong>。</li>
+<li>
+<p>数学上，这类于流体力学中的速度场。规划出的轨迹应尽可能贴合流线（Streamlines）：
+    $$ \min_{\tau} \int || \dot{\tau}(t) - \vec{V}(\tau(t)) ||^2 dt $$</p>
+</li>
+<li>
+<p>这种表示比离散的 Waypoints 更鲁棒，因为它覆盖了整个空间，即使车辆稍微偏离也能通过流场“流”回正轨。</p>
+</li>
+</ul>
+<h4 id="3-gap-merge-field">3. 缝隙与并线场 (Gap &amp; Merge Field)</h4>
+<p>在拥堵路况下，换道需要寻找“缝隙（Gap）”。我们将缝隙建模为一个动态的高斯热力图（Heatmap）。</p>
+<ul>
+<li>随着后车减速礼让，缝隙的热力值升高，范围变大。</li>
+<li>随着后车加速挤压，缝隙的热力值降低，范围收缩。</li>
+<li>这个场直接告诉规划器：<strong>“这里有一个稍纵即逝的机会窗”</strong>。</li>
+</ul>
+<h3 id="84-affordance">8.4 可微规划与控制器为 Affordance 提供监督</h3>
+<p>CAL 框架的一大技术挑战是如何训练。除了昂贵的人工标注（如画车道线），我们更希望利用驾驶行为本身来监督 Affordance 的学习。这就引入了 <strong>可微规划（Differentiable Planning）</strong>。</p>
+<p>假设规划器是一个函数 $\tau^* = \text{Plan}(\mathcal{A})$，根据 Affordance 生成最优轨迹 $\tau^*$。我们定义损失函数为预测轨迹与专家轨迹 $\tau_{exp}$ 的距离：
+$$ \mathcal{L} = || \text{Plan}(\mathcal{A}_{pred}) - \tau_{exp} ||^2 $$
+为了更新产生 $\mathcal{A}_{pred}$ 的感知网络，我们需要计算梯度 $\frac{\partial \mathcal{L}}{\partial \mathcal{A}}$。这要求 $\text{Plan}(\cdot)$ 是可微的。</p>
+<p><strong>常用的可微技术包括</strong>：</p>
+<ol>
+<li><strong>Spatial GRU / RNN Planner</strong>：将规划视为在场上的迭代展开，每一步都是可微的矩阵运算。</li>
+<li><strong>Soft-Argmin / Soft-Max</strong>：如果规划是在离散动作空间（如 Cost Volume）中选择最小代价路径，使用 Soft-Argmin 代替硬 Argmin 以获得平滑梯度。</li>
+<li><strong>隐函数微分 (Implicit Differentiation)</strong>：对于基于优化（Optimization-based）的规划器，利用 KKT 条件直接计算最优解对参数的导数，而无需展开优化循环。</li>
+</ol>
+<blockquote>
+<p><strong>Rule of Thumb</strong>: 在训练早期，主要依赖直接监督（如分割 Loss）来让场“长得像样”；在训练后期，增加规划 Loss 的权重，让场“变得好用”，去除那些视觉上存在但对驾驶无用的特征。</p>
+</blockquote>
+<h3 id="85-affordance">8.5 多主体交互中的社交 Affordance 场</h3>
+<p>在第 3 章我们提到了社交势场，在 Affordance 视角下，我们需要预测<strong>交互式可供性（Interactive Affordance）</strong>。</p>
+<p>传统的预测模块输出的是“他车未来轨迹”，而 Affordance 输出的是“<strong>若我进入该区域，他车的反应</strong>”。这是一种 Conditional Field。</p>
+<p>我们可以定义一个 <strong>反应场 (Reactivity Field)</strong> $R(x,y,t)$：</p>
+<ul>
+<li>该场的值表示：如果本车在 $t$ 时刻占据 $(x,y)$，周围交通流的总动能变化率或减速度期望。</li>
+<li><strong>直观理解</strong>：如果在某处 $R$ 值很高，意味着我过去会导致别人急刹车（Aggressive Behavior）；如果 $R$ 值很低，意味着别人会平滑地让路或无视我。</li>
+<li>这种场不需要显地对所有车进行轨迹预测，而是直接从场景中回归出“我能去哪里而不造成混乱”的分布。</li>
+</ul>
+<h3 id="86-cal-vs-policy-learning">8.6 CAL vs. 直接 Policy Learning：优缺点与组合方式</h3>
+<p>在工程落地中，选择 CAL 还是纯端到端（Direct Policy Learning）是一个关键决策。</p>
+<p>| 维度 | CAL (Affordance-based) | Direct Policy (End-to-End) |</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">维度</th>
+<th style="text-align: left;">CAL (Affordance-based)</th>
+<th style="text-align: left;">Direct Policy (End-to-End)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>抽象层级</strong></td>
+<td style="text-align: left;">中级：感知 $\to$ 场 $\to$ 规则/优化 $\to$ 控制</td>
+<td style="text-align: left;">低级：感知 $\to$ 控制</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>可解释性</strong></td>
+<td style="text-align: left;"><strong>高</strong>：可视化中间场，容易定位是感知漏检了障碍物，还是规划参数太保守。</td>
+<td style="text-align: left;"><strong>低</strong>：神经网络是黑盒，出事故难以归因。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>数据需求</strong></td>
+<td style="text-align: left;"><strong>中</strong>：利用了物理世界的几何先验（路是连通的，障碍物不可穿越）。</td>
+<td style="text-align: left;"><strong>极高</strong>：需要海量数据来学习物理常识。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>泛化能力</strong></td>
+<td style="text-align: left;"><strong>强</strong>：Affordance（如距离、可达性）在不同城市是通用的。</td>
+<td style="text-align: left;"><strong>弱</strong>：容易过拟合于特定城市的纹理或光照。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Corner Case</strong></td>
+<td style="text-align: left;">受限于 Affordance 的定义集。未定义的特征会被丢失。</td>
+<td style="text-align: left;">理论上可以处理任何情况，只要数据覆盖。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>最佳实践：组合方式</strong>
+目前的 SOTA 系统倾向于<strong>混合架构</strong>：</p>
+<ul>
+<li>主干使用 CAL 生成一个参考轨迹或 Cost Field。</li>
+<li>并行运行一个轻量级的 Direct Policy 网络，输出一个残差修正量（Residual）或置信度。</li>
+<li>当 CAL 的场显示高度不确定时，降级到保守策略或依赖 Direct Policy 的直觉。</li>
+</ul>
+<h3 id="87-affordance">8.7 安全关键 Affordance：禁入区、强约束与规则注入</h3>
+<p>神经场虽然强大，但存在“幻觉”风险。为了保证安全，我们需要在 Affordance 层注入硬约束。</p>
+<p><strong>Mask Field 与规则注入</strong>：
+我们可以构建一个合成的 Affordance 场 $\mathcal{A}_{final}$：
+$$ \mathcal{A}_{final} = \mathcal{A}_{learned} \odot M_{static} + \mathcal{A}_{rules} $$</p>
+<ol>
+<li><strong>$M_{static}$ (静态掩码)</strong>：利用高精地图（如果有）生成绝对不可行驶区域（如筑物、河流），强行将神经场的对应区域置零。</li>
+<li><strong>$\mathcal{A}_{rules}$ (规则场)</strong>：将交通规则转化为势场。例如，红灯可以被渲染为停车线后方的一片高代价值区域。</li>
+</ol>
+<p>这种 <strong>Neural-Symbolic (神经-符号)</strong> 的结合方式，既保留了神经网络处理非结构化环境（如无车道线土路）的能力，又利用符号规则保证了底线的安全性（如绝对不闯红灯）。</p>
+<hr />
+<h2 id="3">3. 本章小结</h2>
+<p>本章构建了从原始感知到最终决策之间的关键桥梁——CAL 框架。</p>
+<ol>
+<li><strong>定义转变</strong>：Affordance 不仅仅是标签，而是定义在时空中的场（Field），包括可行驶性、流场和交互热力图。</li>
+<li><strong>条件生成</strong>：CAL 根据高层指令“门控”底层的感知特征，实现了意图驱动的场生成。</li>
+<li><strong>双重监督</strong>：通过结合显式的 Ground Truth 监督（让场更真实）和隐式的轨迹规划监督（让场更有效），我们可以训练出既可解释又高性能的神经场模型。</li>
+<li><strong>安全与交互</strong>：通过社交 Affordance 场处理多车博弈，通过规则注入处理安全硬约束，CAL 提供了一个兼顾灵活性与安全性的系统架构。</li>
+</ol>
+<p>这一章的内容为后续章节中利用这些场进行更复杂的模型预测控制（MPC）和世界模型（World Model）推演奠定了基础表示层。</p>
+<hr />
+<h2 id="4-gotchas">4. 常见陷阱与错误 (Gotchas)</h2>
+<ul>
+<li>
+<p><strong>因果混淆 (Causal Confusion)</strong>：</p>
+<ul>
+<li><strong>陷阱</strong>：模型可能学会了“当图像底部出现刹车灯反光时，Affordance 变为不可通行”。这是因为数据中刹车通常伴随着前方障碍。</li>
+<li><strong>后果</strong>：当车在开阔路面因为传感器噪声误触发刹车灯时，模型会产生“前方有墙”的幻觉，导致“幽灵刹车”。</li>
+<li><strong>对策</strong>：在训练时对自车状态（速度、刹车信号）进行 Dropout，或者使用因果推断技术，强迫模型关注图像中的远端特征而非自车状态。</li>
+</ul>
+</li>
+<li>
+<p><strong>Affordance 的“真空”问题</strong>：</p>
+<ul>
+<li><strong>陷阱</strong>：只定义了“车”和“路”的 Affordance，遇到未定义的物体（如翻倒的卡车、落石、动物）时，模型将其预测为“背景（可行驶）”。</li>
+<li><strong>对策</strong>：引入 <strong>OOD (Out-of-Distribution)</strong> 检测或 <strong>通用障碍物场 (General Obstacle Field)</strong>。任何凸出地面的未知物体都应在 Occupancy 场中产生排斥力，无论它是否被分类识别。</li>
+</ul>
+</li>
+<li>
+<p><strong>可微规划的梯度消失</strong>：</p>
+<ul>
+<li><strong>陷阱</strong>：使用复杂的迭代规划器进行端到端训练时，梯度经过多次迭代后衰减或变得充满噪声，导致感知网络无法收敛。</li>
+<li><strong>对策</strong>：截断反向传播（Truncated BPTT），或者使用“模仿学习预热 + 端到端微调”的策略。不要试图从零开始端到端训练整个 Pipeline。</li>
+</ul>
+</li>
+<li>
+<p><strong>地图依赖症</strong>：</p>
+<ul>
+<li><strong>陷阱</strong>：如果训练数据主要来自有高精地图的区域，模型会学会忽略视觉输入，直接“背诵”地图上的可行驶区域。</li>
+<li><strong>后</strong>：到了地图未更新的施工路段，车辆会直接撞上围栏。</li>
+<li><strong>对策</strong>：<strong>Map Dropout</strong>。在训练时随机遮挡或扰动地图输入，强迫网络必须利用视觉传感器来确认前方路况。</li>
+</ul>
+</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter7.html" class="nav-link prev">← 第7章 IRL 与从示范中学习 Cost Map</a><a href="chapter9.html" class="nav-link next">第9章 BEV Occupancy、Flow 与 World Model →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

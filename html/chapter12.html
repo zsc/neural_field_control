@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第12章 Manipulation 中的 Dense Affordance 与 Q‑map</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章 引言：从轨迹到神经空间场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章 数学基础：连续空间上的概率与场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章 经典势场与占据栅格方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章 神经隐式场与空间表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章 神经 Cost Map 与值函数场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章 自动驾驶场景中的场表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章 IRL 与从示范中学习 Cost Map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章 Affordance Learning 与 CAL 框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章 BEV Occupancy、Flow 与 World Model</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章 社交势场与多主体驾驶</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章 多智能体轨迹预测与群体动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章 Manipulation 中的 Dense Affordance 与 Q‑map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章 强化学习中的 Q-map 与 All-Goals Q</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章 神经场与平均场强化学习理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章 工程化：从数据到神经空间场系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章 前沿方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="12-manipulation-dense-affordance-qmap">第12章 Manipulation 中的 Dense Affordance 与 Q‑map</h1>
+<h2 id="121">12.1 开篇：从构型空间到像素空间的范式转移</h2>
+<p>在经典的机器人操作（Robotic Manipulation）中，规划通常发生在<strong>构型空间（Configuration Space, C-space）</strong>。工程师首先通过感知算法将物体抽象为 6D 位姿，然后在关节角空间中规划路径以达成抓取。然而，这种“感知-建模-规划”的串行管线存在一个巨大的瓶颈：<strong>信息的丢失</strong>。将丰富的视觉世界压缩为几个坐标点，往往丢弃了物体局部的几何特征、材质属性以及环境的接触约束。</p>
+<p>本章我们将通过<strong>神经空间场</strong>的方法重构这一过程。在这种新范式中，我们不再急于将图像压缩为坐标，而是将“动作价值”“可操作性”反向投影回视觉空间。我们称之为 <strong>Dense Affordance（稠密可供性）</strong> 或 <strong>Pixel-wise Q-map</strong>。</p>
+<p>这种方法的核心直觉是：<strong>图像中的每一个像素，都潜在地对应一个物理动作。</strong></p>
+<p>如果是导航任务，我们关心的是“哪里是空的”；而在操作任务中，我们关心的是“哪里是可以接触的”。本章将详细论述如何构建这种“所见即所动”的稠密场，解释为什么全卷积网络（FCN）天然适合计算空间动作价值，并探讨如何利用这种场表示实现对未见物体的零样本泛化（Zero-shot Generalization）。</p>
+<hr />
+<h2 id="122-dense-affordance">12.2 稠密可供性（Dense Affordance）：定义与物理意义</h2>
+<p><strong>Affordance</strong>（可供性）这一概念源于生态心理学，指环境为生物体提供的行动可能性。在机器人领域，我们将其实例化为一个定义在观测空间上的标量场。</p>
+<h3 id="1221">12.2.1 从稀疏预测到稠密场</h3>
+<p>传统的抓取检测可能输出一个矩形框 $(x, y, w, h, \theta)$。而 Dense Affordance Map $A$ 是一个与输入图像 $I$ 分辨率对齐的概率分布图：</p>
+<p>$$ A: \Omega \subset \mathbb{R}^2 \to [0, 1] $$
+其中 $\Omega$ 是图像域。对于图像上的任意一点 $u \in \Omega$，值 $A(u)$ 代表了<strong>“如果机器人以此点对应的 3D 表面为作用点，执行特定原语（如垂直抓取），成功的概率是多少”</strong>。</p>
+<h3 id="1222">12.2.2 可供性场的类型</h3>
+<p>根据物理交互的性质，Affordance 场可以分为多种通道：</p>
+<ol>
+<li><strong>可抓取场 (Graspability Field)</strong>：表示物体表面适合被二指夹持器（Parallel Jaw Gripper）闭合的区域。高值区通常位于物体的把手、边缘或重心附近的凸起处。</li>
+<li><strong>可吸附场 (Suction Field)</strong>：针对气动吸盘。高值区要求表面平整、无孔洞且面积足够。</li>
+<li><strong>可放置场 (Placeability Field)</strong>：表示在桌面上或容器内可以稳定放置物体的区域。这通常不仅取决于几何平坦度，还取决于是否与已有物体生碰撞。</li>
+</ol>
+<h3 id="1223-ascii">12.2.3 ASCII 示意：杯子的多模态场</h3>
+<p>考虑一个放在桌上的马克杯，针对不同的末端执行器，场是完全不同的：</p>
+<div class="codehilite"><pre><span></span><code>   Object: Mug on Table
+
+   (A) Grasping Field (夹取)       (B) Suction Field (吸取)
+   -------------------------       ------------------------
+          Low (Air)                       Low (Air)
+            |                               |
+      +------------+                  +------------+
+      |   Empty    |                  |   Empty    |
+
+      |   Empty    |                  |   Empty    |
+      |            |                  |            |
+ High |&lt;-- Rim     |             Low  |&lt;-- Rim (Too thin)
+      |            | High (Handle)    |            |
+      |            |  ---&gt;       High |&lt;-- Body    | Low (Curved/Hollow)
+
+      +------------+                  +------------+
+            |                               |
+      Collision (Table)               Collision (Table)
+</code></pre></div>
+
+<ul>
+<li><strong>Rule-of-Thumb</strong>:
+    &gt; 在设计 Affordance 时，不要试图用一张图表达所有动作。应当为每个原语（Primitive）学习独立的通道（Channel）。例如，输出张量形状为 $H \times W \times K$，其中 $K$ 是动作原语的数量（吸、夹、推等）。</li>
+</ul>
+<hr />
+<h2 id="123-qmap-q">12.3 以空间为索引的 Q‑map：全卷积 Q 学习</h2>
+<p>当我们将 Affordance 这一概念纳入强化学习（RL）框架时，它就变成了 <strong>Q-map</strong>。传统的 RL 学习 $Q(s, a)$，而在视觉操作中，动作空间 $a$ 往往与空间位置高度耦合。</p>
+<h3 id="1231">12.3.1 动作空间的空间化参数化</h3>
+<p>对于桌面操作任务，一个动作 $a$ 通常被参数化为：
+$$ a = (\mathbf{x}_{trans}, \theta_{rot}, \psi_{open}) $$
+其中 $\mathbf{x}_{trans}$ 是 3D 接触点。我们可以将这个连续的 3D 空间离散化为图像像素 $(u, v)$ 及其对应的深度 $d(u,v)$。</p>
+<p>因此，Q 函数可以重构为 <strong>全卷积 Q 函数（Fully Convolutional Q-Function, FCQ）</strong>。网络的输入是状态图像 $s$，输出是一个 3D 张量 $Q_{map}$：
+$$ Q_{map}(s) \in \mathbb{R}^{H \times W \times N_\theta} $$
+其中：</p>
+<ul>
+<li>$H, W$ 是空间分辨率。</li>
+<li>$N_\theta$ 是离散化的旋转角度（例如 16 个角度 bin）。</li>
+</ul>
+<h3 id="1232">12.3.2 为什么是全卷积？平移等变性</h3>
+<p>使用全卷积网络（FCN, UNet, ResNet-FPN）作为 Q 函数逼近器的最大优势在于<strong>平移等变性（Translation Equivariance）</strong>。
+$$ Q(T(s)) \approx T(Q(s)) $$
+如果你将输入图像中的物体向右平移 10 个像素，输出的 Q 值热力图也会向右平移 10 个像素。这意味着：<strong>机器人只需要在一个位置学会抓取杯子，就能自动学会在图像的任何位置抓取杯子。</strong> 这极大地提高了样本效率（Sample Efficiency）。</p>
+<h3 id="1233">12.3.3 训练目标与贝尔曼方程</h3>
+<p>训练 Q-map 时，我们不再是对单个标量进行回归，而是对被选中的那个像素进行更新。
+假设当前状态 $s$ 下，在像素 $p=(u,v)$ 处以角度 $\theta$ 执行了动作，获得奖励 $r$ 并转移到 $s'$。损失函数为：
+$$ \mathcal{L} = \left( Q_{map}(s)_{p, \theta} - \left( r + \gamma \max_{p', \theta'} Q_{map}(s')_{p', \theta'} \right) \right)^2 $$
+注意这里的 Target Q 值需要对下一时刻 $s'$ 的<strong>整个空间图</strong>和<strong>所有角度</strong>取最大值。这相当于在一次前向传播中评估了所有可能的空间动作。</p>
+<hr />
+<h2 id="124-dense-map-transporter-networks">12.4 从 Dense Map 到技能：Transporter Networks 与空间关系</h2>
+<p>在更复杂的任务（如“把A放在B上”）中，单一的 Q-map 不足以描述涉及两个物体的空间关系。这里我们需要引入 <strong>Transporter Networks</strong> (Zeng et al.) 的思想，这是一种基于场的空间关系建模方法。</p>
+<h3 id="1241-pick-place">12.4.1 Pick 场与 Place 场</h3>
+<p>我们将任务分解为两个阶段，每个阶段都有对应的场：</p>
+<ol>
+<li><strong>Pick Q-map</strong> $\mathcal{Q}_{pick}(u, v)$：关注物体的可抓取性，只看物体本身的几何特征。</li>
+<li><strong>Place Q-map</strong> $\mathcal{Q}_{place}(u, v \mid \text{picked features})$：关注“拿着这个物体去哪里放”。</li>
+</ol>
+<h3 id="1242-spatial-cross-correlation">12.4.2 空间互相关（Spatial Cross-Correlation）</h3>
+<p>这是本章最核心的数学操作之一。为了计算 Place Q-map，我们不仅仅是输入场景图像，还需要将“被抓物体”的特征“运输”到目标位置进行匹配。</p>
+<p>设 $\Phi(I)$ 为全卷积网络提取的特征图。</p>
+<ol>
+<li><strong>Crop</strong>: 在 Pick 位置裁剪出被抓物体的特征块 $\psi_{object}$。</li>
+<li><strong>Convolve (Cross-Correlate)</strong>: 将这个特征块 $\psi_{object}$ 作为卷积核，在整个场景特征图 $\Phi(I)$ 上进行滑动窗口匹配。
+$$ \mathcal{Q}_{place} = \text{Softmax} (\psi_{object} * \Phi(I)) $$
+这种操作的物理含义是：<strong>在场景中寻找与“被抓物体”几何形状相契合的“插槽”</strong>。例如，将一个方形积木放入方形孔中，网络的特征匹配层会自动在方形孔的位置产生高响应。</li>
+</ol>
+<h3 id="1243">12.4.3 操作原语的场表示</h3>
+<ul>
+<li><strong>Grasp</strong>: 寻找局部极大值。</li>
+<li><strong>Push</strong>: 这是一个向量场 $\mathbf{V}(u,v) \in \mathbb{R}^2$。如果 Q 值表示推的收益，那么 $\nabla Q$ 或者专门回归的向量场则示推的方向。通常推操作是为了破坏由 clutter（杂乱堆叠）形成的亚稳态，使物体分离开，从而创造抓取机会。</li>
+</ul>
+<hr />
+<h2 id="125-dense-field">12.5 多模态 Dense Field：视觉、触觉与语言的统一</h2>
+<p>随着具身智能的发展，单纯的几何场已经不能满足语义操作的需求。我们需要构建 <strong>Conditioned Fields（条件场）</strong>。</p>
+<h3 id="1251-q-map">12.5.1 语言条件 Q-map</h3>
+<p>当指令从“抓起东西”变为“抓起<strong>红色</strong>的<strong>螺丝刀</strong>”时，Q-map 必须发生形变。
+$$ Q(u, v, \theta \mid \text{text}) $$
+实现上，通常使用双流架构：</p>
+<ol>
+<li><strong>视觉流</strong>：处理 RGB-D 图像，提取几何特征。</li>
+<li><strong>语言流</strong>：使用 CLIP 或 BERT 提取文本嵌入。</li>
+<li><strong>融合</strong>：通过 Film (Feature-wise Linear Modulation) 层或 Cross-Attention，将语言向量注入到视觉特征图的每个像素中。</li>
+</ol>
+<p>效果：在几何上可抓但语义不符（例如蓝色的锤子）的区域，其 Q 值会被抑制；只有几何可抓且语义匹配的区域（红的螺丝刀把手）保留高激活。</p>
+<h3 id="1252-tactile-field">12.5.2 触觉场 (Tactile Field)</h3>
+<p>虽然本章主要讨论空间场，但接触瞬间的场是极其局部的。基于视触觉传感器（如 GelSight）的场可以看作是一个微小的、高分辨率的表面法向量场或摩擦力场。
+在操作过程中，这是一个<strong>从全局视觉场到局部触觉场的切换过程</strong>。视觉场负责将手送到大概位置，触觉场负责闭环调整指尖的微小位移以防止滑落。</p>
+<hr />
+<h2 id="126">12.6 迁移与泛化：为什么场比坐标更有效？</h2>
+<p>为什么在自动驾驶和机械臂操作中，我们都倾向于使用“场”？</p>
+<h3 id="1261-generalization-to-novel-objects">12.6.1 对未见物体的泛化 (Generalization to Novel Objects)</h3>
+<p>基于坐标的方法往往需要识别物体类别，然后根据类别的先验知识（如“杯子的把手坐标”）进行操作。如果遇到没见过的物体，系统就会失效。</p>
+<p>基于 Affordance 场的方法关注的是<strong>局部几何特征（Local Geometry）</strong>。</p>
+<ul>
+<li>“边缘”是可以夹住的。</li>
+<li>“平坦表面”是可以被吸住的。</li>
+<li>“凹陷”是可以放置物体的。</li>
+</ul>
+<p>无论这个边缘属于一个杯子、一把枪还是一个外星玩具，只要局部几何特征符合物理抓取条件，Q-map 就会产生高值。这就是<strong>Category-Agnostic（类别无关）</strong> 的抓取能力。</p>
+<h3 id="1262">12.6.2 此时此地的精确性</h3>
+<p>直接回归坐标 $(x,y,z)$ 是一个高度非线性的映射，神经网络很难达到毫米级精度。而 Dense Affordance 是在原始分辨率（或轻微下采样）的图像上进行分类/评分。这保留了像素的空间结构，配合深度图的反投影，可以极其精确地恢复出 3D 抓取点。</p>
+<hr />
+<h2 id="127">12.7 本章小结</h2>
+<p>本章介绍了机械臂操作中基于“场”的建模方法，这是连接感知与动作的桥梁。</p>
+<ol>
+<li><strong>Dense Affordance</strong>：将操作任务建模为图像空间上的概率分布或价值分布热力图。</li>
+<li><strong>全卷积 Q 网络</strong>：利用卷积的平移等变性，并行计算所有空间位置动作价值，极大提高了学习效率。</li>
+<li><strong>Transporter Networks</strong>：通过特征层面的互相关操作，显式地对“物体-位置”的空间对应关系进行建模，解决了复杂的 Pick-and-Place 问题。</li>
+<li><strong>多模态融合</strong>：语言和语义信息作为条件量调节场的分布，实现了受控操作。</li>
+</ol>
+<p>核心公式总结：
+$$ a^* = \arg\max_{\mathcal{T} \in SE(2)} Q(\mathcal{T}(s)) $$
+这意味着我们不是在“解”一个动作，而是在空间中“搜”一个最好的动作配置。</p>
+<hr />
+<h2 id="128-gotchas">12.8 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1-lack-of-rotational-equivariance">1. 旋转等变性的缺失 (Lack of Rotational Equivariance)</h3>
+<ul>
+<li><strong>问题</strong>：标准的 CNN 具有平移等变性，但<strong>没有</strong>旋转等变性。如果倒着放一个杯子，网络可能认不出来。</li>
+<li><strong>对策</strong>：<ol>
+<li><strong>暴力数据增强</strong>：在训练时对图像进行 360 度全方位的随机旋转。</li>
+<li><strong>Rotational Channels</strong>：像文中提到的，显式地输入 $N$ 张旋转后的图像，或者网络输出 $N$ 个旋转通道的特征图，然后在通道维度做 Max Pooling。</li>
+<li><strong>Equivariant Neural Networks</strong>：使用专门设计的 $E(2)$-equivariant 网络（较复杂，工程上常用前两种）。</li>
+</ol>
+</li>
+</ul>
+<h3 id="2">2. 相机外参标定漂移</h3>
+<ul>
+<li><strong>问题</strong>：Dense Affordance 非常依赖“像素到 3D 点”的投影。如果手眼标定（Hand-Eye Calibration）有几毫米的误差，或者相机支架受振动发生了微小位移，高分的像素点反投影回去就会抓空。</li>
+<li><strong>调试</strong>：不要盲目信任初始标定。可以设计一个在线校准流程（例如让机器人去触碰一个固定点），或者使用“Eye-in-Hand”（眼在手上）的配置，这样随着接近物体，相对误差会减小。</li>
+</ul>
+<h3 id="3">3. 深度图的噪声与透明物体</h3>
+<ul>
+<li><strong>问题</strong>：深度相机对透明物体（玻璃杯）、反光物体（金属件）往往产生 NaN 或错误的深度值。导致 Q-map 在这些区域无法生成有效的 3D 抓取点。</li>
+<li><strong>对策</strong>：<ul>
+<li><strong>Inpainting</strong>：使算法修复深度图空洞。</li>
+<li><strong>Stereo from RGB</strong>：辅助使用基于 RGB 的双目立体匹配或单目深度估计网络来填补深度传感器的盲区。</li>
+<li><strong>多视角融合</strong>：融合多个视角的点云生成 TSDF 场，在体素空间（Voxel Space）而不是像素空间做 Q-map。</li>
+</ul>
+</li>
+</ul>
+<h3 id="4">4. 采样偏差与“不敢动”</h3>
+<ul>
+<li><strong>问题</strong>：如果训练数据中充满了成功的抓取，网络可能会对背景（桌面）也预测高分（因为没见过抓桌子导致的失败）。或者反之，如果惩罚太重，Q-map 可能全图都是负值。</li>
+<li><strong>Rule-of-Thumb</strong>：<ul>
+<li><strong>数据平衡</strong>：保证 Positive/Negative 样本比例（通常 1:1 或 1:3）。</li>
+<li><strong>Masking</strong>：显式地 Mask 掉工作空间以外的区域，不要让网络浪费容量去学习“地板不可抓”。</li>
+</ul>
+</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter11.html" class="nav-link prev">← 第11章 多智能体轨迹预测与群体动力学</a><a href="chapter13.html" class="nav-link next">第13章 强化学习中的 Q-map 与 All-Goals Q →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

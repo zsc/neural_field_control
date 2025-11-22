@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第6章 自动驾驶场景中的场表示</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章 引言：从轨迹到神经空间场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章 数学基础：连续空间上的概率与场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章 经典势场与占据栅格方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章 神经隐式场与空间表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章 神经 Cost Map 与值函数场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章 自动驾驶场景中的场表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章 IRL 与从示范中学习 Cost Map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章 Affordance Learning 与 CAL 框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章 BEV Occupancy、Flow 与 World Model</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章 社交势场与多主体驾驶</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章 多智能体轨迹预测与群体动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章 Manipulation 中的 Dense Affordance 与 Q‑map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章 强化学习中的 Q-map 与 All-Goals Q</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章 神经场与平均场强化学习理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章 工程化：从数据到神经空间场系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章 前沿方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="6">第6章 自动驾驶场景中的场表示</h1>
+<h2 id="1">1. 开篇段落</h2>
+<p>在本书的第一篇中，我们构建了处理连续空间、概率密度与向量场的数学工具箱。进入第二篇，我们将这些理论武器正式引入自动驾驶的核心战场。长期以来，自动驾驶的软件栈被严格划分为感知（Perception）、预测（Prediction）和规划（Planning）三个独立的模块。这种模块化设计依赖于高度简化的中间接口：感知模块输出 3D 边界框（Bounding Boxes），地图模块提供稀疏的折线（Polylines），预测模块输出离散的轨迹点（Waypoints）。</p>
+<p>然而，现实世界不是由矩形框和线条组成的。<strong>现实是连续、模糊且充满不确性的流体。</strong> 当一个行人在路边犹豫是否过街时，将其二值化为“静止”或“运动”丢失了至关重要的细微行为线索；当车辆在没有车道线的路口行驶时，依赖固定的拓扑图往往会导致系统失效。</p>
+<p>本章的目标是建立一套<strong>以“场”为核心的场景表示法</strong>。我们将不再执着于“算一条确定的轨迹”或“检测一个确定的框”，而是致力于构建<strong>环境的能量地貌（Energy Landscape）</strong>。我们将探讨如何将静态的道路拓扑转化为可微的势能面，如何将动态交通流建模为时变密度场，以及如何通过 Bird's Eye View (BEV) 技术从原始传感器数据中端到端地提取这些场。这是理解后续章节中“神经规划器”和“世界模型”的基础。</p>
+<hr />
+<h2 id="2">2. 自动驾驶场景中的场表示论述</h2>
+<h3 id="61">6.1 道路拓扑、地图与连续状态空间</h3>
+<p>在高精地图（HD Map）的传统定义中，道路网络是由节点（Nodes）和边（Edges）组成图结构（Graph），辅以车道中心线（Centerlines）的几何描述。这种表示虽然对图搜索算法（如 A*）友好，但对于基于优化的控制算法和神经网络来说，它是非结构化且不可微的。</p>
+<p>在神经空间场的视角下，我们将地图视为状态空间 $\mathcal{S} \subset \mathbb{R}^2$ 上的一个静态标量场 $M(x, y)$。</p>
+<h4 id="611">6.1.1 从矢量线到势能面</h4>
+<p>对于规划而言，车道中心线不仅仅是几何参考，更是“低势能”的吸引子（Attractor），而道路边界则是“高势能”的排斥子（Repeller）。我们可以利用<strong>广义距离变换</strong>来构建这种场。</p>
+<p>设 $L$ 为车道中心线集合，$B$ 为道路边界集合。对于空间中任意一点 $\mathbf{x} = (x,y)$，我们可以定义静态道路势场 $U_{road}(\mathbf{x})$：</p>
+<p>$$
+U_{road}(\mathbf{x}) = w_{lane} \cdot \left( 1 - \exp\left(-\frac{dist(\mathbf{x}, L)^2}{2\sigma^2}\right) \right) + w_{bound} \cdot \exp\left(-\alpha \cdot dist(\mathbf{x}, B)\right)
+$$</p>
+<ul>
+<li>第一项利用高斯核的倒数形式，创造一个沿着车道中心的平滑“河谷”。</li>
+<li>第二项在道路边界处创造陡峭的“悬崖”。</li>
+</ul>
+<h4 id="612">6.1.2 拓扑的分叉与多模态场</h4>
+<p>传统的矢量地图通过连接关系处理路口分叉。在场表示中，分叉路口表现为势能面上的“鞍点”或多模态谷底。</p>
+<div class="codehilite"><pre><span></span><code>      (A) 传统矢量表示             (B) 神经势场表示 (等高线图)
+
+         /  Lane 1                    High Cost (Barrier)
+-------&lt;                                     __________
+         \  Lane 2               Low Cost   /          \  Low Cost
+                                 (Valley)  |   Saddle   | (Valley)
+                                 ~~~~~~~~~~ \   Point  / ~~~~~~~~~~
+                                             \________/
+                                          High Cost (Barrier)
+</code></pre></div>
+
+<p>为了支持变道或转向决策，单一的势场往往不够。我们通常引入<strong>导航（Navigation Field）</strong> $\Phi_{nav}(\mathbf{x} | g)$，它是以导航目标 $g$ 为条件的条件场。此时，场不再仅仅表示“哪里能开”，还表示“为了去目的地应该往哪边流”。</p>
+<h3 id="62">6.2 感知–预测–规划一体化的“场”视角</h3>
+<p>传统软件栈的最大痛点在于<strong>信息瓶颈（Information Bottleneck）</strong>与<strong>误差级联（Error Cascading）</strong>。感知模块为了输出一个确定的 Bounding Box，必须对原始信号进行阈值截断（Thresholding）。这导致低置信度的障碍物（如雨雾中的鬼影）要么被完全忽略（漏检风险），要么被当作确凿的障碍物（急刹风险）。</p>
+<h4 id="621-vs">6.2.1 概率占据场 vs. 物体列表</h4>
+<p>神经空间场主张保留不确定性。我们不输出物体列表 $\mathcal{O} = \{o_1, o_2, \dots\}$，而是输出一个稠密的<strong>占据概率场（Occupancy Probability Field）</strong> $O(\mathbf{x}) \in [0, 1]$。</p>
+<ul>
+<li><strong>确定的车辆</strong>：$O(\mathbf{x}) \approx 1$，且梯度陡峭。</li>
+<li><strong>模糊的障碍物</strong>：$O(\mathbf{x}) \approx 0.4$，且分布弥散。</li>
+</ul>
+<h4 id="622">6.2.2 规划即优化</h4>
+<p>在这种一体化视角下，规划问题退化为在合成场 $E_{total}$ 上的能量最小化问题。规划器不需要知道“这是一个行人”还是“这是一个骑手”，它只需要知道“前方区域势能很高，且该高势能区域正在向左移动”。</p>
+<p>$$
+\tau^* = \arg\min_{\tau} \int_0^T \left( E_{total}(\tau(t)) + \lambda |\dot{\tau}(t)|^2 \right) dt
+$$</p>
+<p>其中 $E_{total}$ 融合了感知输出的占据场和地图输出的拓扑场。这种表示天然支持端到端（End-to-End）的可微训练：如果最终轨迹发生碰撞，梯度可以直接回传修正感知场的预测，迫使其在相应位置产生高代价值。</p>
+<h3 id="63">6.3 车道线、静态结构与静态势场</h3>
+<p>静态场的构建需要处理几何连续性和语义约束。</p>
+<h4 id="631-esdf-tsdf">6.3.1 欧式距离场 (ESDF) 与截断符号距离场 (TSDF)</h4>
+<p>在机器人学中，ESDF 是规划的黄金标准。但在自动驾驶的大尺场景下，计算精确的 ESDF 成本过高。
+<strong>Rule of Thumb：</strong> 自动驾驶通常采用 <strong>TSDF (Truncated Signed Distance Field)</strong>。我们只关心障碍物附近几米内的距离梯度。对于远离障碍物的自由空间，梯度可以是常数或零，因为车辆在空旷区域的微调对安全性影响极小。</p>
+<h4 id="632-semantic-potential">6.3.2 语义语义势场 (Semantic Potential)</h4>
+<p>并非所有静态障碍物都是等价的。压过实线（Solid Line）和撞上护栏（Fence）的代价截然不同。
+我们将语义标签 $c \in \mathcal{C}$ 映射为不同的势能系数 $\alpha_c$。
+$$
+V_{static}(\mathbf{x}) = \sum_{k \in \text{NearestNeighbors}} \alpha_{class(k)} \cdot \mathcal{K}(\mathbf{x}, \mathbf{x}_k)
+$$
+这种设计允许“软约束”：在紧急避险情况下，车辆可以“翻越”实线的高势能壁垒，但绝不能穿越护栏的无限高势能墙。</p>
+<h3 id="64">6.4 其他交通参与者的密度场与流场</h3>
+<p>动态环境的场表示涉及时间维度，是 4D 时空建模的核心。</p>
+<h4 id="641">6.4.1 从高斯斑点到各向异性扩散</h4>
+<p>传统的动态障碍物表示通常假设障碍物是刚体。但在场视角下，考虑到预测的不确定性，物体随时间的推移会逐渐“溶解”在空间中。</p>
+<p>对于一个速度为 $\mathbf{v}$ 的物体，其在未来 $t$ 时刻的密度场 $\rho(\mathbf{x}, t)$ 不再是圆形的，而是沿着速度方向拉伸的<strong>各向异性高斯（Anisotropic Gaussian）</strong>。这模拟了“追尾风险大于侧向擦碰风险”的直觉。</p>
+<p>$$
+\Sigma_{pred}(t) = R(\theta) \begin{bmatrix} \sigma_{long}^2 + \beta t &amp; 0 \\ 0 &amp; \sigma_{lat}^2 \end{bmatrix} R(\theta)^T
+$$
+其中 $\beta t$ 项表示纵向位置的不确定性随时间线性（或二次）增长。</p>
+<h4 id="642-velocity-flow-field">6.4.2 速度流场 (Velocity Flow Field)</h4>
+<p>除了密度标量场，我们还需要一个向量场 $\mathbf{V}(\mathbf{x}, t)$ 来描述空间中每一点的瞬时运动趋势。
+这类似于流体力学中的<strong>欧拉描述法</strong>。不同于追踪每个车辆 ID 的拉格朗日法，欧拉法直接描述网格点的流速。</p>
+<ul>
+<li><strong>输入</strong>：$(x, y, t)$</li>
+<li><strong>输出</strong>：$(\dot{x}, \dot{y})$</li>
+</ul>
+<p>这种表示解决了“多目标追踪（MOT）”中的 ID 切换难题。即便追踪器搞混了两个靠近的车辆，流场的宏观形态依然保持连续且正确，规划器依然能做出正确的避让动作。</p>
+<h3 id="65-bev-4d">6.5 时空 BEV：从序列图像到 4D 场</h3>
+<p>如何从车载环视相机（Surround-view Cameras）构建上述的场？这是现代自动驾驶感知的核心——<strong>BEV Perception</strong>。</p>
+<h4 id="651-view-transformation">6.5.1 视角转换 (View Transformation)</h4>
+<p>我们需要将透视图（Perspective View, PV）特征 $\mathcal{F}_{PV}$ 提升到 BEV 平面。</p>
+<ol>
+<li><strong>LSS (Lift-Splat-Shoot)</strong>：显式预测每个像素的深度分布 $D(u, v)$，生成视锥点云，然后根据外参“拍扁”到 BEV 网格。LSS 擅长处理几何关系，但在远距离处稀疏。</li>
+<li><strong>Transformer Queries (BEVFormer 等)</strong>：在 BEV 空间预定义可学习的 Grid Queries，通过 Cross-Attention 机制去图像空间索引征。这种方法不依赖显式深度，更擅长利用全局上下文。</li>
+</ol>
+<h4 id="652">6.5.2 时空融合与特征对齐</h4>
+<p>单帧 BEV 无法推断速度和遮挡。我们需要融合历史信息。
+$$
+\mathcal{F}_{BEV}^{t} = \text{Update}(\mathcal{F}_{BEV}^{t}, \text{Warp}(\mathcal{F}_{BEV}^{t-1}, \Delta T, \text{EgoMotion}))
+$$
+关键步骤是 <strong>Warping（扭曲对齐）</strong>：根据自车运动（Ego-motion），将上一帧的 BEV 特征平移/旋转到当前坐标系下。对齐后的特征与当前帧特征通过 3D 卷积或循环神经网络（RNN/GRU）进行融合，形成包含运动信息的 4D 潜在场。</p>
+<h3 id="66">6.6 数据集、标签类型与监督信号设计</h3>
+<p>神经场通常面临“缺乏真值”的问题。我们如何训练网络输出“势能”？</p>
+<h4 id="661">6.6.1 直接监督：光栅化标签</h4>
+<p>最简单的方法是将 LiDAR 点云和 HD Map 投影到 BEV 平面，生成 Ground Truth (GT)。</p>
+<ul>
+<li><strong>Occupancy GT</strong>：由 LiDAR 点云累积生成。</li>
+<li><strong>Flow GT</strong>：由感知系统的 Bounding Box 速度光栅化得到。
+这种方法虽然有效，但受限于传感器噪声和感知后处理的误差（Ceiling Effect）。</li>
+</ul>
+<h4 id="662">6.6.2 间接监督：可微渲染与自监督</h4>
+<p>受 NeRF 启发，我们可以利用<strong>可微渲染（Differentiable Rendering）</strong>作为监督信号。</p>
+<ul>
+<li>将预测的 BEV 特征或 3D 占据场投影回相机视角。</li>
+<li>比较投影结果与原始 RGB 图像（或 Depth 图像）的差异。
+这种自监督（Self-supervised）方法理论上可以利用海量的无标注视频数据。</li>
+</ul>
+<h4 id="663">6.6.3 行为监督：模仿专家的“顺势而为”</h4>
+<p>在第 7 章 IRL 中我们将详述，最本质的监督来自人类专家的驾驶轨迹。如果专家并未发生碰撞，那么专家轨迹所经过区域的“势能”应当较低。通过最大化专家轨迹在预测场中的似然度，可以反向学习出隐含的 Cost Map。</p>
+<hr />
+<h2 id="3">3. 本章小结</h2>
+<p>本章完成了从离散实体到连续场的思维跃迁：</p>
+<ol>
+<li><strong>地图即势场</strong>：道路拓扑被重构为几何距场与语义势能的叠加，为规划提供了光滑的可微流形。</li>
+<li><strong>物体即密度</strong>：动态交通参与者被建模为随时间扩散、平移的概率密度包络（Envelope），内嵌了位置与运动的不确定性。</li>
+<li><strong>感知即映射</strong>：通过 View Transformer 和时空序列模型，我们将多传感器原始数据直接映射为统一的 4D BEV 特征场，消除了传统管道中的信息丢失。</li>
+<li><strong>流体视角</strong>：引入流体力学中的欧拉视角（速度流场），规避了复杂的组合优化问题（如物体关联与 ID 追踪），使复杂交互场景的建模更加鲁棒。</li>
+</ol>
+<p>这一套场表示法，构成了神经规划与控制的“操作台”。</p>
+<hr />
+<h2 id="4-gotchas">4. 常见陷阱与错误 (Gotchas)</h2>
+<p>在构建自动驾驶的场系统时，工程实践中常出现以下问题：</p>
+<ol>
+<li>
+<p><strong>坐标系的“相对”陷阱 (The Frame of Reference Trap)</strong></p>
+<ul>
+<li><em>现象</em>：在时空融合时，动态物体出现“鬼影”或模糊，静止物体（如路灯）反而出“拖尾”。</li>
+<li><em>原因</em>：混淆了<strong>自车坐标系 (Ego frame)</strong> 和 <strong>世界坐标系 (World frame)</strong>。BEV 特征通常在当前的 Ego 坐标系下定义，但在融合历史帧时，必须根据 Odometry 逆变换将历史特征对齐到当前 Ego 坐标系。</li>
+<li><em>Rule of Thumb</em>：所有的特征融合操作前，先画出坐标变换链。永远不要在未对齐的坐标系下做加法或卷积。</li>
+</ul>
+</li>
+<li>
+<p><strong>“空旷”诅咒 (The Curse of Emptiness)</strong></p>
+<ul>
+<li><em>现象</em>：网络倾向于预测“全空”的场，因为 BEV 空间中 90% 以上都是路面或空气。</li>
+<li><em>调试</em>：这是极端的类别不平衡。简单的 MSE Loss 或 Cross Entropy 会失效。必须使用 <strong>Focal Loss</strong>、<strong>OHEM (Online Hard Example Mining)</strong> 或专门设计的加权 Loss（如给障碍物像素 100 倍权重）。</li>
+</ul>
+</li>
+<li>
+<p><strong>栅格分辨率悖论 (Grid Resolution Paradox)</strong></p>
+<ul>
+<li><em>现象</em>：为了看清远处的红绿灯，增加了 BEV 分辨率，结果显存爆炸，推理延迟激增；为了资源降低分辨率，结果近处路缘石变得锯齿状，导致控制震荡。</li>
+<li><em>解决方案</em>：不要试图用单一均匀网格解决所有问题。<ul>
+<li>方案 A：<strong>多尺度网格 (Multi-scale Grid)</strong>，近处细（0.1m），远处粗（0.5m）。</li>
+<li>方案 B：<strong>混合表示</strong>，近处用栅格场，远处用稀疏的 Object Query。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Z 轴的忽视 (Neglecting the Z-axis)</strong></p>
+<ul>
+<li><em>现象</em>：车辆在经过高架桥下方或有悬挂路牌的地方时，BEV 场错误地显示为“占据”，导致急刹车。</li>
+<li><em>原因</em>：强行将 3D 世界压扁到 2D BEV 会丢失高度信息。</li>
+<li><em>修正</em>：即使最终规划在 2D 面上，感知的中间表示层（Intermediate Representation）必须保留 Z 轴信息（例如使用多个高度层的 BEV，或者 Voxel Grid），最后再通过高度维度的 Attention 或 Pooling 投影下来。</li>
+</ul>
+</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter5.html" class="nav-link prev">← 第5章 神经 Cost Map 与值函数场</a><a href="chapter7.html" class="nav-link next">第7章 IRL 与从示范中学习 Cost Map →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第16章 工程化：从数据到神经空间场系统</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章 引言：从轨迹到神经空间场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章 数学基础：连续空间上的概率与场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章 经典势场与占据栅格方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章 神经隐式场与空间表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章 神经 Cost Map 与值函数场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章 自动驾驶场景中的场表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章 IRL 与从示范中学习 Cost Map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章 Affordance Learning 与 CAL 框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章 BEV Occupancy、Flow 与 World Model</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章 社交势场与多主体驾驶</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章 多智能体轨迹预测与群体动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章 Manipulation 中的 Dense Affordance 与 Q‑map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章 强化学习中的 Q-map 与 All-Goals Q</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章 神经场与平均场强化学习理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章 工程化：从数据到神经空间场系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章 前沿方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="16">第16章 工程化：从数据到神经空间场系统</h1>
+<h2 id="161">16.1 开篇导读</h2>
+<p>在前序章节中，我们已经构建了神经空间场（Neural Spatial Fields）的理论大厦，从数学基础到预测、规划的算法原理。然而，学术界的 SOTA（State-of-the-Art）与工业界的 SOP（Standard Operating Procedure）之间，横亘着被称为“工程化死谷”的巨大鸿沟。</p>
+<p>将一个 $\Phi(x,y,t)$ 映射部署到一辆以 120km/h 飞驰的自动驾驶汽车上，不仅是模型精度的问题，更是一场关于<strong>数据吞吐、计算延迟、内存管理与系统鲁棒性</strong>的战争。传统的基于“检测框+轨迹”（Box + Trajectory）的系统，其接口是稀疏的、离散的；而神经场方法引入了稠密的、连续的表达，要求我们重构整个数据闭环和软件架构。</p>
+<p><strong>本章学习目标</strong>：</p>
+<ol>
+<li><strong>数据闭环构建</strong>：深入理解如何从海量无标注传感器数据中，利用自动化流水线（Auto-labeling）蒸馏出高质量的 4D 场监督信号。</li>
+<li><strong>训练基础设施</strong>：掌握大规模体素/隐式场模型的训练技巧，包括非均衡采样、课程学习与多任务平衡。</li>
+<li><strong>实时推理架构</strong>：学习“隐式存储、显式查询”的混合部署策略，以及针对嵌入式芯片（如 Orin/Thor）的算子优化。</li>
+<li><strong>系统集成与评测</strong>：建立以“场”为核心的上下游接口，并设计面向规划感知的评测指标体系。</li>
+</ol>
+<hr />
+<h2 id="162">16.2 数据获取：传感器、标注与弱监督场信号</h2>
+<p>神经场模型是典型的“数据饥渴型”算法。与 2D 检测框不同，我们无法依靠人工逐个体素地标注真实世界的占据情况。工程化的首要任务是建立一条<strong>自动化、自监督的真值生成流水线（Pseudo-GT Pipeline</strong>。</p>
+<h3 id="1621">16.2.1 静态场的自动化生成：多帧聚合与光线投射</h3>
+<p>静态环境场（Static Scene Field）的真值通常来源于高精度的 SLAM 系统。</p>
+<ul>
+<li>
+<p><strong>多帧点云融合 (Multi-frame Aggregation)</strong>：
+    利用 SLAM 提供的刚体位姿 $T_{world \leftarrow ego}$，将过去和未来数百帧的 LiDAR 点云叠加到统一的世界坐标系。</p>
+</li>
+<li>
+<p><strong>动态剔除 (Dynamic Object Removal)</strong>：
+    在聚合前，必须利用离线的高精度 3D 检测器识别并移除所有移动物体（车辆、行人），仅保留道路、建筑和植被。</p>
+</li>
+<li>
+<p><strong>基于光线投射的占据生成 (Ray-casting for Occupancy)</strong>：
+    仅仅有“点”是不够的，模型必须学习哪里是“空（Free）”的。对于每一束激光雷达光线，从原点到击中点之间的空间被标记为 Free，击中点及其后方极小邻域标记为 Occupied。</p>
+<p>定义体素状态 $S_v \in \{ \text{Free}, \text{Occupied}, \text{Unknown} \}$。工程上常使用八叉树（Octree）或 Hash Map 存储该稀疏真值。</p>
+<blockquote>
+<p><strong>Rule of Thumb</strong>：不要忽视“Unknown”区域。在生成真值时，未被任何光线穿过或击中的区域必须显式标记为 Unknown（掩码），训练时在该区域不计算 Loss，否则模型会产生幻觉。</p>
+</blockquote>
+</li>
+</ul>
+<h3 id="1622-4d-4d-auto-labeling">16.2.2 动态场的 4D 重建：4D Auto-labeling</h3>
+<p>对于动态物体，我们需要生成 4D Occupancy Flow 的真值。</p>
+<ol>
+<li>
+<p><strong>感知 - 跟踪 - 重建</strong>：
+    首先运行离线的高精度感知模型（Teacher Model），获取所有动态物体的 3D Bounding Box 及其轨迹 ID。</p>
+</li>
+<li>
+<p><strong>物体级光栅化 (Object-level Rasterization)</strong>：
+    将 Bounding Box 内的几何形状光栅化到 4D 时空网格中。对于刚性物体（车），可直接体素化；对于非刚性物体（人），更精细的做法是利用时序点云积累（Point Accumulation）重建其 Mesh，再体素化。</p>
+</li>
+<li>
+<p><strong>速度场真值 (Flow GT)</strong>：
+    对于被动态物体占据的体素 $(x,y,z,t)$，其流速真值 $\mathbf{v}_{gt}$ 直接由跟器的估算速度导出：
+    $$
+\mathbf{v}_{gt}(x,y,z,t) = \mathbf{v}_{tracker}(ID, t) + \boldsymbol{\omega}_{tracker}(ID, t) \times \mathbf{r}
+$$
+    其中 $\mathbf{v}$ 为线速度，$\boldsymbol{\omega}$ 为角速度，$\mathbf{r}$ 为相对物体中心的向径。</p>
+</li>
+</ol>
+<h3 id="1623">16.2.3 弱监督与自监督信号</h3>
+<p>当 LiDAR 覆盖不足或仅依靠纯视觉时，必须引入可微渲染（Differentiable Rendering）进行弱监督。</p>
+<ul>
+<li><strong>深度一致性 (Depth Consistency)</strong>：将预测的 SDF 或 Occupancy 渲染为深度图，与 LiDAR 投影的稀疏深度图计算 L1 Loss。</li>
+<li><strong>跨传感器一致性</strong>：利用 Camera 预测的场渲染出模拟的 LiDAR 点云，或反之。</li>
+<li><strong>未来预测自监督</strong>：Mask 掉未来的传感器观测，让模型基于历史场预测未来场，并用未来的实际观测（Observed Occupancy）作为监督信号。</li>
+</ul>
+<hr />
+<h2 id="163">16.3 训练流水线：大规模神经场模型训练与监控</h2>
+<p>训练一个覆盖数百米范围、包含时序信息的神经，面临着巨大的显存压力和严重的样本不平衡问题。</p>
+<h3 id="1631">16.3.1 空间表示与显存优化</h3>
+<p>直接使用 Dense Voxel Grid（例如 $200 \times 200 \times 16 \times T$）会瞬间撑爆显存。工程上主流的三种解决方案：</p>
+<ol>
+<li>
+<p><strong>BEV + Height 压缩</strong>：
+    将 3D 空间压缩为 BEV 特征图，但在通道维度编码高度信息（如 <code>num_height_channels</code>）。这在自动驾驶中最为常见，因为驾驶主要发生在准 2D 平面上。</p>
+</li>
+<li>
+<p><strong>Tri-plane 表示</strong>：
+    将 4D 时空分解为三个正交平面的特征投影 ($XY, XZ, YZ$) 或 ($XY, XT, \dots$)。查询点特征由投影点特征插值求和得到。
+    $$
+F(x,y,z) = F_{xy}(x,y) + F_{xz}(x,z) + F_{yz}(y,z)
+$$</p>
+</li>
+<li>
+<p><strong>Hash Grid (Instant-NGP style)</strong>：
+    利用多分辨率哈希表存储稀疏特征。这种方法对稀疏的大场景极其高效，但实现复杂度较高，需要定制 CUDA 算子。</p>
+</li>
+</ol>
+<h3 id="1632">16.3.2 采样策略：训练收敛的关键</h3>
+<p>在 3D 空间中，95% 以上是空气。如果随机采样（Uniform Sampling），梯度将被“空闲区域”主导。</p>
+<ul>
+<li>
+<p><strong>重要性采样 (Importance Sampling)</strong>：
+    维护一个粗糙的 Global Density Grid，在训练过程中，根据当前的密度分布，以更高的概率在物体表面附近采样。</p>
+</li>
+<li>
+<p><strong>难例挖掘 (OHEM)</strong>：
+    在训练过程中，实时统计 Loss 高的区域（通常是物体边缘、细杆、远处小目标），并在下一个 Batch 中增加这些区域的采样权重。</p>
+</li>
+<li>
+<p><strong>类别平衡 (Class Balancing)</strong>：
+    强制保证 Batch 内的正负样本比例（例如 Occupied : Free = 1 : 3）。</p>
+</li>
+</ul>
+<h3 id="1633">16.3.3 损失函数设计的工程技巧</h3>
+<p>$$
+\mathcal{L}_{total} = \lambda_1 \mathcal{L}_{occ} + \lambda_2 \mathcal{L}_{flow} + \lambda_3 \mathcal{L}_{smooth} + \lambda_4 \mathcal{L}_{consistency}
+$$</p>
+<ul>
+<li><strong>$\mathcal{L}_{occ}$</strong>: 推荐使用 Focal Loss 而非标准的 BCE，以应对类别极度不平衡。</li>
+<li><strong>$\mathcal{L}_{flow}$</strong>: 仅在 Occupied 区域计算 L1/L2 Loss。</li>
+<li><strong>$\mathcal{L}_{smooth}$</strong>: 施加全变分正则化（Total Variation, TV Loss）或拉普拉斯平滑，防止场出现噪点，这对于基于梯度的规划器至关重要。</li>
+</ul>
+<hr />
+<h2 id="164-slam">16.4 与 SLAM / 预测 / 规划 / 控制模块的系统集成</h2>
+<p>神经场不仅仅是一个感知模型，它是连接上下游的中间件。</p>
+<h3 id="1641-ascii">16.4.1 系统架构图 (ASCII)</h3>
+<div class="codehilite"><pre><span></span><code>[Data Stream]        [Field Engine]                [Downstream]
++-------------+      +-----------------------+      +-----------------------+
+| LiDAR / Cam | ---&gt; | Encoder (Backbone)    |      |                       |
++-------------+      | (ResNet/Transformer)  |      |   Query API           |
+      |              +-----------+-----------+      |   (x,y,z,t) -&gt; (Val)  |
+      | Context              | Latent           &lt;---|-----------------------|
+      v                      v Feature Grid         |                       |
++-------------+      +-----------------------+      | +-------------------+ |
+| Localization| ---&gt; | Temporal Aggregator   |      | | Motion Planner    | |
+| (Pose)      |      | (GRU / Attention)     |      | | (Optimizer/MPC)   | |
++-------------+      +-----------+-----------+      | +---------+---------+ |
+                                 | 4D Latent Field  |           |           |
+                                 v                  |           v           |
+                     +-----------------------+      | +-------------------+ |
+                     | Decoder Heads (MLP)   | ---&gt; | | Safety Monitor    | |
+                     | - Occ Head            |      | | (Collision Check) | |
+                     | - Flow Head           |      | +-------------------+ |
+                     | - Cost Head           |      |                       |
+                     +-----------------------+      +-----------------------+
+</code></pre></div>
+
+<h3 id="1642-query-based-api">16.4.2 接口标准化：Query-based API</h3>
+<p>传统感知输出的是 <code>List[Box]</code>，神经场系统输出的是一个<strong>可查询对象（Callable Object）</strong>。</p>
+<ul>
+<li><strong>输入</strong>：查询点集 $Q \in \mathbb{R}^{N \times 4}$ (x, y, z, t)。</li>
+<li><strong>输出</strong>：属性集 $A \in \mathbb{R}^{N \times K}$ (Occupancy, Velocity, Aleatoric Uncertainty)。</li>
+</ul>
+<p><strong>设计模式</strong>：为了解耦，通常在 C++ 端封装一个 <code>NeuralFieldMap</code> 类，内部维护当前的 Latent Feature，并在 <code>query()</code> 被调用时执行轻量级的 MLP 前向推理或三线性插值。</p>
+<hr />
+<h2 id="165">16.5 在线部署：延迟、带宽与资源约束</h2>
+<p>在车载计算平台（如 NVIDIA Orin，算力约 254 TOPS）上，要在 &lt; 100ms 的周期内完成 4D 场的构建和查询，极具挑战。</p>
+<h3 id="1651-implicit-vs-explicit">16.5.1 混合部署策略：Implicit vs. Explicit</h3>
+<ul>
+<li><strong>纯隐式 (Pure Implicit)</strong>：保存神经网络参数，每次查询都跑一遍 MLP。<ul>
+<li><em>优点</em>：内存占用极小，分辨率无限。</li>
+<li><em>缺点</em>：查询量大时（如 MPC 采样 1000 条轨迹 $\times$ 50 点），计算延迟不可接受。</li>
+</ul>
+</li>
+<li><strong>纯显式 (Pure Explicit)</strong>：将场完全光栅化为 Dense Grid。<ul>
+<li><em>优点</em>：查询是 $O(1)$ 的内存读取。</li>
+<li><em>缺点</em>：显存占用大，分辨率受限，更新耗时。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule of Thumb (工业界主流)</strong>：<strong>采用“局部显式化 + 级联查询”策略</strong>。</p>
+<ol>
+<li>在自车周围（如 $30m \times 30m$）的高频规划区域，将神经场预先光栅化为一张高分辨率 Cost Map（显式化）。</li>
+<li>在远距离或低频关注区域，保留隐式表达，按需查询。</li>
+<li>规划器先查询粗糙网格，若接近障碍物边界，再调用 MLP 进行精细碰撞检测。</li>
+</ol>
+</blockquote>
+<h3 id="1652">16.5.2 模型加速技术</h3>
+<ul>
+<li><strong>算子融合 (Kernel Fusion)</strong>：使用 TensorRT 或 Triton，将 <code>GridSample + MLP + Sigmoid</code> 融合为一个 CUDA Kernel，减少显存带宽读写。</li>
+<li><strong>时间复用 (Temporal Amortization)</strong>：不需要每帧都更新整个场。<ul>
+<li><em>静态背景场</em>：每 10 帧更新一次，或基于车辆运动进行 Grid Shift。</li>
+<li><em>动态物体场</em>：每帧仅更新动态区域（ROI）。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="166">16.6 评测指标：安全、舒适、效率与可解释性</h2>
+<p>评价场的好坏，不能只看 IoU，要看它对规划的影响。</p>
+<h3 id="1661">16.6.1 基础几何指标</h3>
+<ul>
+<li><strong>Occupancy IoU / Soft-IoU</strong>：衡量占据预测的准确性。</li>
+<li><strong>AVE (Average Velocity Error)</strong>：衡量流场（Flow）的速度矢量误差。</li>
+</ul>
+<h3 id="1662-planning-oriented-metrics">16.6.2 规划导向指标 (Planning-oriented Metrics)</h3>
+<p>这是工程化中最重要的部分。我们关注“在这个场上规划出来的轨迹能不能用”。</p>
+<ul>
+<li><strong>L2P (L2 Distance to Planning)</strong>：在预测场上运行标准规划器生成的轨迹，与人类专家轨迹的距离。</li>
+<li><strong>Collision Rate @ Planning</strong>：在预测场上规划出的轨迹，放入真实世界（仿真回放）中，是否会发生碰撞。如果场漏检了障碍物，此指标会飙升。</li>
+<li><strong>False Positive Rate (FPR)</strong>：是否存在“幽灵障碍物”导致规划急刹？<ul>
+<li><em>测试方法</em>：在空旷路段统计场产生的非零 Cost 区域的大小。</li>
+</ul>
+</li>
+</ul>
+<h3 id="1663">16.6.3 物理一致性指标</h3>
+<ul>
+<li><strong>Gradient Consistency</strong>：计算场的空间梯度 $\nabla \Phi$。如果梯度方杂乱无章，基于梯度的优化器（如 iLQR）将无法收敛。</li>
+<li><strong>Temporal Stability</strong>：统计相邻帧之间场值的方差。剧烈的闪烁会导致控制指令震荡。</li>
+</ul>
+<hr />
+<h2 id="167">16.7 可视化与调试：看懂“场”而不是只看轨迹</h2>
+<p>调试神经场是反直觉的，因为它是高维张量。</p>
+<h3 id="1671">16.7.1 核心可视化工具</h3>
+<ol>
+<li><strong>切片扫描 (Slicing Inspector)</strong>：提供一个 GUI 工具，允许开发者拖动滑动条查看不同高度 (Z) 和不同时间步 (T) 的 BEV 热力图。</li>
+<li><strong>等值面渲染 (Iso-surface Rendering)</strong>：使用 Marching Cubes 提取 $Prob=0.5$ 的表面，叠加在点云上，检查障碍物形状是否膨胀或干瘪。</li>
+<li><strong>不确定性云图 (Uncertainty Heatmap)</strong>：将模型输出的方差可视化。如果一个未知区域显示为“Free”且“Low Uncertainty”，这是极度危险的信号（Over-confident）。</li>
+</ol>
+<h3 id="1672-bug">16.7.2 常见 Bug 及其“场特征”</h3>
+<ul>
+<li><strong>拖影 (Ghost Trails)</strong>：动态物体后方留下一串占据轨迹。<ul>
+<li><em>原因</em>：流场（Flow）预测偏小，或者时序融合（RNN/GRU）的遗忘门没有正确打开。</li>
+</ul>
+</li>
+<li><strong>频闪 (Flickering)</strong>：障碍物时有时无。<ul>
+<li><em>原因</em>：训练数据中的多视角一致性差，或模型对视角变化过拟合（Overfitting to Viewpoint）。</li>
+</ul>
+</li>
+<li><strong>地形穿模</strong>：路面被预测为障碍物，导致车辆无法移动。<ul>
+<li><em>原因</em>：Z 轴高度校准误差，或训练数据中缺乏坡道样本。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="168">16.8 本章小结</h2>
+<p>工程化是将神经空间场从理论推向实用的关键一步。本章的核心观点包括：</p>
+<ol>
+<li><strong>数据即代码</strong>：构建自动化的伪真值生成流水线（Ray-casting, Auto-labeling）比调整模型结构更重要。高质量的场监督信号是系统的基石。</li>
+<li><strong>接口解耦</strong>：神经场应作为通用的“时空查询服务”存在，通过 $(x,y,z,t) \to (Occ, Flow)$ 接口支持下游的多样化需求。</li>
+<li><strong>算力折中</strong>：在线部署必须直面显存与延迟的约束。混合使用隐式表达（特征网格）和显式缓存（局部 Cost Map）是当前的工程最优解。</li>
+<li><strong>以规划为尺</strong>：评价场的标准不应止步于感知指标（IoU），而应深入到规划指标（碰撞率、轨迹一致性），确保场能引导出安全、舒适的驾驶行为。</li>
+</ol>
+<hr />
+<h2 id="169-gotchas">16.9 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1-coordinate-frame-hell">1. 坐标系混乱 (Coordinate Frame Hell)</h3>
+<ul>
+<li><strong>陷阱</strong>：训练时混合使用了绝对坐标（Map Frame）和相对坐标（Ego Frame）。导致车一转弯，整个场跟着旋转或发生畸变。</li>
+<li><strong>调试</strong>：明确定义场的参考系。通常建议：<ul>
+<li><strong>Local Field</strong>：以当前帧自车后轴中心为原点，随车移动，适合短时规划。</li>
+<li><strong>World Field</strong>：以地图原点为基准，适合 World Model 和长时预测。</li>
+<li><em>切记</em>：在多帧融合时，必须应用 $T_{ego_t \leftarrow ego_{t-1}}$ 进行严格的特征对齐。</li>
+</ul>
+</li>
+</ul>
+<h3 id="2-overfitting-to-empty-space">2. “空气”过拟合 (Overfitting to Empty Space)</h3>
+<ul>
+<li><strong>陷阱</strong>：模型预测全都是 Free，准确率高达 99%（因为 99% 的空间确实是空的），但关键障碍物全漏了。</li>
+<li><strong>调试</strong>：检查 Loss 权重。必须对 Occupied 区域施加 10x-100x 的权重（Pos_weight），或使用 OHEM 挖掘难例。</li>
+</ul>
+<h3 id="3">3. 忽略延迟的“离线思维”</h3>
+<ul>
+<li><strong>陷阱</strong>：在 Python/PyTorch 中验证通过，但在 C++ 上线时发现推理耗时 500ms，导致控制滞后。</li>
+<li><strong>调试</strong>：在项目初期就引入 TensorRT / ONNX Runtime 进行基准测试。避免在网络中使用大量无法并行的操作（如复杂的 Loop、动态图逻辑）。</li>
+</ul>
+<h3 id="4-visibility-bias">4. 盲目信任可见性 (Visibility Bias)</h3>
+<ul>
+<li><strong>陷阱</strong>：将被遮挡区域（Occluded）预测为 Free，导致规划器直接冲进盲区。</li>
+<li><strong>调试</strong>：强制模型输出“Unknown”状态或不确定性。规划器必须对 Unknown 区域视为潜在障碍（Potential Risk），或者对其施加探索惩罚。</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter15.html" class="nav-link prev">← 第15章 神经场与平均场强化学习理论</a><a href="chapter17.html" class="nav-link next">第17章 前沿方向与开放问题 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>

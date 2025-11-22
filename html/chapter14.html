@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章 引言：从轨迹到神经空间场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章 数学基础：连续空间上的概率与场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章 经典势场与占据栅格方法</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章 神经隐式场与空间表示学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章 神经 Cost Map 与值函数场</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章 自动驾驶场景中的场表示</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章 IRL 与从示范中学习 Cost Map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章 Affordance Learning 与 CAL 框架</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章 BEV Occupancy、Flow 与 World Model</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章 社交势场与多主体驾驶</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章 多智能体轨迹预测与群体动力学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章 Manipulation 中的 Dense Affordance 与 Q‑map</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章 强化学习中的 Q-map 与 All-Goals Q</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章 神经场与平均场强化学习理论</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章 工程化：从数据到神经空间场系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章 前沿方向与开放问题</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="14-neural-potential-field-mpc">第14章 神经势场与模型预测控制 (Neural Potential Field + MPC)</h1>
+<h2 id="141">14.1 引言：当“直觉”遇上“严谨”</h2>
+<p>在本书的前半部分，我们建立了一套强大的<strong>“直觉”系统</strong>——神经空间场。它能够告诉我们哪里是车道中心（低势能区），哪里是行人聚集的危险区（高势能区），甚至能预测未来的交通流向。然而，拥有一个完美的“场”并不能直接驱动车辆。车辆有惯性、有最大转向角限制、有轮胎摩擦圆约束。</p>
+<p>如果说神经场是大脑皮层对环境的高级抽象（System 2），那么控制系统就是小脑和脊髓的运动反射（System 1）。本章的核心任务是<strong>接</strong>这两者：将神经场作为<strong>能量地形（Energy Landscape）</strong>，嵌入到<strong>模型预测控制（MPC）</strong>的优化框架中。</p>
+<p>我们不再通过简单的梯度下降来“画”轨迹，而是通过求解受约束的动力学优化问题来“推演”控制量。这种结合带来了双重优势：</p>
+<ol>
+<li><strong>长视界引导</strong>：神经场编码了全局或长时程的导航信息，解决了 MPC 视界（Horizon）有限导致的“短视”问题。</li>
+<li><strong>动力学可行性</strong>：MPC 确保了生成的动作严格符合车辆物理模型，解决了纯神经网络输出控制量（End-to-End）时常出现的抖动和不可执行问题。</li>
+</ol>
+<p><strong>本章学习目标：</strong></p>
+<ol>
+<li>深入理解 Lyapunov 函数与势场稳定性的数学本质。</li>
+<li>掌握将神经场作为 MPC <strong>终端代价 (Terminal Cost)</strong> 的理论依据与实现范式。</li>
+<li>学习利用 <strong>神经控制障碍函数 (Neural CBF)</strong> 构建安全的一道防线（Safety Filter）。</li>
+<li>对比基于梯度的 MPC（如 iLQR）与基于采样 MPC（如 MPPI）在神经场应用中的优劣。</li>
+</ol>
+<hr />
+<h2 id="142-lyapunovbarrier">14.2 理论基石：Lyapunov、Barrier 与场的物理意义</h2>
+<p>在工程实践之前，我们需要先厘清“场”在控制理论中的数学身份。</p>
+<h3 id="1421-lyapunov-clf">14.2.1 势场即 Lyapunov 候选函数 (CLF)</h3>
+<p>在经典控制中，我们希望系统状态 $x$ 收敛到平衡点 $x^*$。如果能找到一个标量函数 $V(x)$（类似于势能），满足“正定”且“导数负定”，则系统稳定。</p>
+<p>对于动力系统 $\dot{x} = f(x) + g(x)u$，我们希望找到控制律 $u$，使得 $V(x)$ 随时间下降。这涉及到 $V$ 沿系统轨迹的<strong>李导数 (Lie Derivative)</strong>：</p>
+<p>$$
+\dot{V}(x) = \nabla V(x) \cdot \dot{x} = \underbrace{L_f V(x)}_{\text{漂移项}} + \underbrace{L_g V(x)}_{\text{输入项}} u
+$$</p>
+<p><strong>神经场的角色</strong>：
+我们训练的神经价值场 $V_\theta(x)$ 或势场 $P_\theta(x)$，本质上是一个<strong>参数化的 Lyapunov 候选函数</strong>。</p>
+<ul>
+<li>传统 APF（人工势场）通常构造简单的二次型，容易陷入局部极小值。</li>
+<li>神经势场通过大量专家数据训练，学习到的“地形”更平滑，且能将“鞍点”和“局部极小值”推向非关键区域。</li>
+</ul>
+<blockquote>
+<p><strong>Rule of Thumb 14.1 (下降条件):</strong>
+在训练神经场时，不仅要监督 $V(x)$ 的值（Value Matching），最好还能监督 $\nabla V(x)$ 的方向（Gradient Matching），使其指向专家轨迹的切线方向。这有助于 MPC 求解器更容易找到让势能下降的控制方向。</p>
+</blockquote>
+<h3 id="1422-cbf">14.2.2 障碍函数与安全不变集 (CBF)</h3>
+<p>势场法处理障碍物的传统方式是给予障碍物极高的势能（Penalty）。但这在理论上是软约束，高速行驶的车辆可能会因为惯性“冲上”高势能区从而发生碰撞。</p>
+<p><strong>控制障碍函数 (Control Barrier Function, CBF)</strong> $h(x)$ 定义了一个安全集合 $\mathcal{C} = \{x \mid h(x) \ge 0\}$。为了保证安全性（前向不变性），我们需要控制 $u$ 满足：</p>
+<p>$$
+\dot{h}(x) = L_f h(x) + L_g h(x) u \ge - \gamma(h(x))
+$$</p>
+<p>其中 $\gamma$ 是扩展 $\mathcal{K}$ 类函数（如简单的线性函数 $\gamma(h) = \alpha h$）。
+这个公式的物理含义是：<strong>当车辆离悬崖（障碍边界 $h=0$）越近时，允许其向悬崖运动的速度上限就越低。</strong></p>
+<hr />
+<h2 id="143-mpc">14.3 神经势场与 MPC 的深度融合</h2>
+<p>这是本章的核心。我们将探讨如何具体地构造优化问题。</p>
+<h3 id="1431">14.3.1 为什么需要神经场作为终端代价？</h3>
+<p>MPC 在每一帧求解一个有限时域 $T$（例如 $T=20$步，对应2秒）的优化问题。</p>
+<ul>
+<li><strong>如果不加终端代价</strong>：控制器只关心这2秒内的表现，可能会导致车开进死胡同，因为在2秒的视野内死胡同看起来也是路。</li>
+<li><strong>加入神经终端代价</strong>：$\phi_{neural}(x_T)$ 代表了从 $T$ 时刻之后，到达最终目标的<strong>剩余代价估计 (Cost-to-Go)</strong>。</li>
+</ul>
+<p>优化目标函数 $J$ 的标准形式：
+$$
+J(x_0, \mathbf{u}) = \sum_{t=0}^{T-1} \underbrace{L(x_t, u_t)}_{\text{Running Cost}} + \lambda \cdot \underbrace{V_\theta(x_T)}_{\text{Terminal Neural Field}}
+$$</p>
+<ul>
+<li><strong>Running Cost $L$</strong>: 负责平滑性（急刹、急转惩罚）、车道保持等短时程动态约束。</li>
+<li><strong>Terminal Cost $V_\theta$</strong>: 负责战略决策（换道、路口转弯、全局导航）。</li>
+</ul>
+<h3 id="1432-ddp-ilqr">14.3.2 基于梯度的求解：DDP 与 iLQR</h3>
+<p>如果神经场 $V_\theta(x)$ 是可微的（Differentiable），我们可以使用微分动态规划（DDP）或迭代线性二次调节器（iLQR）来求解。</p>
+<p>这些算法需要计算代价函数对状态的一阶导 $\nabla_x V_\theta$ 和二阶导 $\nabla_{xx}^2 V_\theta$。</p>
+<ul>
+<li><strong>链式法则</strong>：现代深度学习框架（PyTorch/JAX）可以轻松计算 $\frac{\partial V_\theta}{\partial x}$。</li>
+<li><strong>Hessian 近似</strong>：通常二阶导计算昂贵，可以使用高斯-牛顿近似，或者仅使用一阶导信息。</li>
+</ul>
+<p><strong>图解：梯度流向</strong></p>
+<div class="codehilite"><pre><span></span><code>Input Trajectory --&gt; [ Dynamics Model ] --&gt; Next States
+                                              |
+                                              v
+                                      [ Neural Field Network ]
+                                              |
+                                              v
+Backprop Gradients &lt;-------------------- Cost Scalar
+(dJ/du) tells MPC how to move u
+</code></pre></div>
+
+<h3 id="1433-mppi">14.3.3 基于采样的求解：MPPI</h3>
+<p>对于非凸、高度非线性的神经场（例如包含多个局部极小值的复杂路口），基于梯度的优化容易陷入局部最优。此时，<strong>模型预测路径积分控制 (Model Predictive Path Integral, MPPI)</strong> 是更优选择。</p>
+<p>MPPI 不需要计算梯度，而是并行采样成千上万条轨迹，根据其代价进行加权平均。</p>
+<ol>
+<li><strong>采样</strong>：基于当前控制序列分布，加入噪声，生成 $K=4096$ 条轨迹。</li>
+<li><strong>评估</strong>：将所有轨迹末端状态 $x_T^k$ 批量输入神经场网络，得到 $V_\theta(x_T^k)$。</li>
+<li><strong>加权</strong>：利用指数加权公式计算新的控制序列：
+    $$ u_{opt} = \frac{\sum_{k} e^{-\frac{1}{\lambda} J_k} u_k}{\sum_{k} e^{-\frac{1}{\lambda} J_k}} $$
+MPPI 完美契合 GPU 加速，因为神经网络的 Batch Inference 效率极高。</li>
+</ol>
+<hr />
+<h2 id="144-neural-cbf-qp-filter">14.4 安全增强：Neural CBF 与 QP Filter</h2>
+<p>虽然我们可以将安全约束放入 MPC 的代价函数中，但神经网络本身具有不可解释性。如果网络在某个生僻场景下输出错误的低势能（"幻觉"），MPC 可能会把车导向障碍物。</p>
+<p>为了解决这个问题，我们引入 <strong>QP Safety Filter</strong> 架构。</p>
+<h3 id="1441">14.4.1 架构设计：先性能，后安全</h3>
+<p>系统分为两层：</p>
+<ol>
+<li><strong>Performance Layer (Neural MPC)</strong>: 负责生成以任务为导向的参考控制量 $u_{ref}$。此时它“尽力而为”地避障。</li>
+<li><strong>Safety Layer (CBF-QP)</strong>: 一个基于优化的过滤器，强制修正不安全的指令。</li>
+</ol>
+<h3 id="1442-cbf">14.4.2 神经 CBF 的学习</h3>
+<p>手动设计高维系统的 $h(x)$ 很困难。我们可以通过自监督学习训练一个神经网络 $h_\phi(x)$ 来近似最大不变集。</p>
+<ul>
+<li><strong>数据生成</strong>：在仿真中收集大量碰撞轨迹和安全轨迹。</li>
+<li><strong>Loss 设计</strong>：不仅要求 $h_\phi(x)$ 在安全区 $&gt;0$，还要满足 Hamilton-Jacobi-Bellman (HJB) PDE 的变分不等式，确保它是一个有效的 CBF。</li>
+</ul>
+<p>最终的实时控制器求解以下二次规划（QP）：
+$$
+\begin{aligned}
+u^* = \operatorname*{argmin}_{u} &amp; \quad \frac{1}{2} || u - u_{ref} ||^2 \\
+\text{s.t. } &amp; \underbrace{\nabla_x h_\phi(x) \cdot (f(x) + g(x)u) \ge -\alpha h_\phi(x)}_{\text{Linear Constraint on } u} \\
+&amp; u_{min} \le u \le u_{max}
+\end{aligned}
+$$
+这是一个凸优化问题，求解速度极快（微秒级），能作为最后的“安全阀”。</p>
+<hr />
+<h2 id="145-mpc">14.5 多智能体与分布式 MPC</h2>
+<p>在第10章我们讨论了社交势场。在 MPC 框架下，社交势场成为了多智能体解耦的关键。</p>
+<h3 id="1451-decentralized-coordination">14.5.1 去中心化协同 (Decentralized Coordination)</h3>
+<p>在多车博弈中，联解所有车辆的 MPC 是不现实的。利用“场”，我们可以将他车的未来行为<strong>压缩</strong>为一个时变势场。</p>
+<p>对于车辆 Ego，其面临的环境势场为：
+$$
+V_{env}(x, t) = V_{static}(x) + \sum_{j \in Neighbors} V_{social}(x - \hat{x}_j(t))
+$$
+其中 $\hat{x}_j(t)$ 是对他车未来轨迹的预测（或假设他车沿着流场运动）。</p>
+<h3 id="1452">14.5.2 场的交互协议</h3>
+<p>如果所有车辆都遵循相同的“场逻辑”（例如都遵循靠右行驶的流场势能），这就在隐式中达成了一种<strong>协议</strong>。MPC 只需要顺着总势场的梯度进行规划，就能自然涌现出跟车、让行、汇入等行为，而不需要显式的通信。</p>
+<hr />
+<h2 id="146">14.6 实时实现与加速技术</h2>
+<p>在实车上部署 Neural Potential + MPC 的最大挑战是计算延迟。</p>
+<h3 id="1461">14.6.1 延迟的影响</h3>
+<p>如果神经网络推理耗时 50ms，MPC 求解耗时 50ms，总延迟 100ms。对于 60km/h 的车，这意味着车已经盲开了 1.6 米。</p>
+<h3 id="1462">14.6.2 加速策略</h3>
+<ol>
+<li>
+<p><strong>局部二次近似 (Local Quadratic Approximation)</strong>:
+    在 MPC 迭代开始前，在当前状态 $x_0$ 附近将复杂的神经场 $V_\theta(x)$ 展开为二阶泰勒级数：
+$$ V_\theta(x) \approx \frac{1}{2} x^T Q_{nn} x + q_{nn}^T x + c $$
+    将这个 $Q_{nn}, q_{nn}$ 传给标准的 QP solver（如 OSQP）。这样 MPC 内部循环不需要反复查询神经网络，只需一次推理。</p>
+</li>
+<li>
+<p><strong>知识蒸馏 (Distillation for Control)</strong>:
+    大模型（如 Transformer BEV）生成的场很准但很慢。可以训练一个轻量级的 MLP，以 $(x, y, \theta, v, \text{LatentContext})$ 为输入，去拟合大模型输出的场值。MPC 仅调用这个 MLP。</p>
+</li>
+<li>
+<p><strong>GPU 驻留 (GPU Residency)</strong>:
+    避免 CPU &lt;-&gt; GPU 的数据拷贝。使用 <code>torch.compile</code> 或 TensorRT 优化网络，并使用基于 GPU 的 MPC 求解器（如 cuOSQP 或 PyTorch MPPI），实现全流水线 GPU 处理。</p>
+</li>
+</ol>
+<hr />
+<h2 id="147">14.7 本章小结</h2>
+<p>本章完成了从“看”到“动”的关键闭环。</p>
+<ol>
+<li><strong>数学统一</strong>：我们看到神经场 $V(x)$ 不仅仅是可视化的热力图，它是控制理论中的 Lyapunov 函数，指导系统收敛；或者是 CBF，划定安全边界。</li>
+<li><strong>架构统一</strong>：MPC 提供骨架（动力学约束），神经场提供灵魂（长时程代价）。两者结合实现了 1+1 &gt; 2 的效果。</li>
+<li><strong>安全分层</strong>：通过 Neural MPC + QP Filter 的设计，我们在享受深度学习带来的泛化能力的同时，守住了控制系统的安全底线。</li>
+</ol>
+<hr />
+<h2 id="148-gotchas">14.8 常见陷阱与错误 (Gotchas)</h2>
+<h3 id="1-scaling-mismatch">1. 代价函数的尺度问题 (Scaling Mismatch)</h3>
+<ul>
+<li><strong>问题</strong>：MPC 包含多个代价项：距离误差（单位 m）、速度误差（m/s）、控制量（rad）、神经场值（无量纲）。</li>
+<li><strong>现象</strong>：如果神经场输出范围是 [0, 1]，而距离代价是 $x^2$（可能达到 100），MPC 会完全忽略神经场；反之亦然。</li>
+<li><strong>对策</strong>：<ul>
+<li><strong>归一化</strong>：在训练神经场时，将其输出值映射到具有物理意义的尺度（例如，对应“预计到达目标还需要的时间/秒”）。</li>
+<li><strong>权重调试</strong>：不要手动瞎调。先让车辆仅依靠解析代价跑通，再逐步增加神经场权重直到观察到预期的“引导行为”。</li>
+</ul>
+</li>
+</ul>
+<h3 id="2">2. 局部极小值导致的“死锁”</h3>
+<ul>
+<li><strong>问题</strong>：车辆停在障碍物前不动，或者在两个障碍物之间震荡。这是因为 MPC 的求解器（通常是基于梯度的）卡在了势场的鞍点或局部坑中。</li>
+<li><strong>对策</strong>：<ul>
+<li><strong>动量注入</strong>：在训练场时，惩罚平坦区域的梯度消失。</li>
+<li><strong>多初值猜测 (Warm Start)</strong>：MPC 求解时，不仅利用上一帧的解作为初值，还应随机采样几条初值轨迹，防止陷入局部优。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-cbf-over-conservative-cbf">3. CBF 过于保守 (Over-Conservative CBF)</h3>
+<ul>
+<li><strong>问题</strong>：车离障碍物还很远就开始刹车，导致通行效率极低。</li>
+<li><strong>原因</strong>：$\gamma(h)$ 系数选得太小，或者学习到的 $h(x)$ 边界不仅包含了障碍物，还包含了过大的“安全缓冲区”。</li>
+<li><strong>对策</strong>：<ul>
+<li><strong>调节 $\gamma$</strong>：根据车速动态调整 $\gamma$。低速时允许更靠近边界。</li>
+<li><strong>Fine-tuning</strong>：在安全驾驶数据上微调 CBF 网络，使其紧贴着专家的极限边界。</li>
+</ul>
+</li>
+</ul>
+<h3 id="4">4. 坐标系混淆</h3>
+<ul>
+<li><strong>问题</strong>：神经场通常建立在全局坐标系或 Freynet 坐标系下，而车辆动力学通常在车体坐标系下描述。</li>
+<li><strong>对策</strong>：<ul>
+<li>在传入 MPC 之前，务必进行坐标变换。</li>
+<li><strong>Rule of Thumb</strong>: 尽量在 <strong>Ego-centric (以车为中心)</strong> 的坐标系下训练神经场和运行 MPC。这样具有平移旋转不变性，泛化性更好。</li>
+</ul>
+</li>
+</ul>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter13.html" class="nav-link prev">← 第13章 强化学习中的 Q-map 与 All-Goals Q</a><a href="chapter15.html" class="nav-link next">第15章 神经场与平均场强化学习理论 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
